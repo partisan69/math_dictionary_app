@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>온라인 수학 사전 (Math Dictionary)</title>
+  <title>온라인 수학 사전 (Firebase 클라우드 연동판)</title>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
   <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
   <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
@@ -21,6 +21,8 @@
       --accent: #0d9488;
       --danger: #dc2626;
       --danger-soft: #fef2f2;
+      --warn: #d97706;
+      --warn-soft: #fffbeb;
       --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
       --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.08);
       --radius: 12px;
@@ -45,9 +47,9 @@
       box-shadow: var(--shadow-sm);
     }
     .header-inner {
-      max-width: 1360px;
+      max-width: 1380px;
       margin: 0 auto;
-      padding: 14px 20px;
+      padding: 13px 20px;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
@@ -73,28 +75,50 @@
     }
     .brand h1 {
       margin: 0;
-      font-size: 1.2rem;
+      font-size: 1.18rem;
       font-weight: 700;
       letter-spacing: -0.02em;
+      display: flex;
+      align-items: center;
+      gap: 8px;
     }
-    .brand span {
-      font-size: 0.78rem;
+    .sync-pill {
+      font-size: 0.72rem;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-weight: 600;
+      background: var(--surface-alt);
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+    }
+    .sync-pill.connected {
+      background: #dcfce7;
+      color: #166534;
+      border-color: #bbf7d0;
+    }
+    .sync-pill.local {
+      background: var(--warn-soft);
+      color: var(--warn);
+      border-color: #fde68a;
+    }
+    .brand span.sub {
+      font-size: 0.77rem;
       color: var(--text-muted);
       display: block;
     }
 
     .search-box {
-      flex: 1 1 320px;
-      max-width: 480px;
+      flex: 1 1 300px;
+      max-width: 440px;
       position: relative;
     }
     .search-box input {
       width: 100%;
-      padding: 10px 38px 10px 38px;
+      padding: 9px 36px 9px 36px;
       border: 1px solid var(--border);
       border-radius: 999px;
       background: var(--surface-alt);
-      font-size: 0.92rem;
+      font-size: 0.91rem;
       color: var(--text);
       outline: none;
       transition: all 0.15s ease;
@@ -106,7 +130,7 @@
     }
     .search-box .search-icon {
       position: absolute;
-      left: 14px;
+      left: 13px;
       top: 50%;
       transform: translateY(-50%);
       color: var(--text-muted);
@@ -129,6 +153,7 @@
       display: flex;
       align-items: center;
       gap: 8px;
+      flex-wrap: wrap;
       position: relative;
     }
 
@@ -136,7 +161,7 @@
       font-family: inherit;
       cursor: pointer;
       border-radius: 8px;
-      font-size: 0.88rem;
+      font-size: 0.86rem;
       font-weight: 600;
       transition: all 0.15s ease;
       display: inline-flex;
@@ -147,7 +172,7 @@
       background: var(--primary);
       color: #fff;
       border: 1px solid var(--primary);
-      padding: 9px 15px;
+      padding: 8px 14px;
     }
     .btn-primary:hover { background: var(--primary-hover); }
 
@@ -155,9 +180,17 @@
       background: var(--surface);
       color: var(--text);
       border: 1px solid var(--border);
-      padding: 9px 13px;
+      padding: 8px 12px;
     }
     .btn-secondary:hover { background: var(--surface-alt); }
+
+    .btn-admin {
+      background: #f0fdf4;
+      color: #15803d;
+      border: 1px solid #bbf7d0;
+      padding: 8px 12px;
+    }
+    .btn-admin:hover { background: #dcfce7; }
 
     .btn-danger {
       background: var(--danger-soft);
@@ -169,7 +202,7 @@
 
     .btn-sm {
       padding: 5px 10px;
-      font-size: 0.8rem;
+      font-size: 0.79rem;
     }
 
     /* Dropdown */
@@ -181,7 +214,7 @@
       border: 1px solid var(--border);
       border-radius: 10px;
       box-shadow: var(--shadow-md);
-      min-width: 210px;
+      min-width: 230px;
       padding: 6px;
       display: none;
       z-index: 50;
@@ -196,10 +229,24 @@
       border-radius: 6px;
       color: var(--text);
       font-weight: 500;
-      font-size: 0.86rem;
+      font-size: 0.85rem;
     }
     .dropdown-item:hover { background: var(--surface-alt); }
     .dropdown-item.danger { color: var(--danger); }
+
+    /* Banner */
+    .setup-banner {
+      background: var(--warn-soft);
+      border-bottom: 1px solid #fde68a;
+      color: #92400e;
+      font-size: 0.85rem;
+      padding: 9px 20px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
 
     /* Index & Filter Bar */
     .filter-bar {
@@ -207,7 +254,7 @@
       border-bottom: 1px solid var(--border);
     }
     .filter-inner {
-      max-width: 1360px;
+      max-width: 1380px;
       margin: 0 auto;
       padding: 10px 20px;
       display: flex;
@@ -254,6 +301,7 @@
     .level-tabs {
       display: flex;
       gap: 6px;
+      flex-wrap: wrap;
     }
     .level-tab {
       padding: 5px 12px;
@@ -279,7 +327,7 @@
 
     /* Main Layout */
     .main-container {
-      max-width: 1360px;
+      max-width: 1380px;
       margin: 0 auto;
       padding: 18px 20px 40px;
       display: grid;
@@ -297,9 +345,9 @@
       overflow: hidden;
       display: flex;
       flex-direction: column;
-      max-height: calc(100vh - 185px);
+      max-height: calc(100vh - 190px);
       position: sticky;
-      top: 160px;
+      top: 165px;
     }
     .list-header {
       padding: 12px 16px;
@@ -395,7 +443,7 @@
       border-radius: 6px;
       border: 1px solid var(--border);
     }
-    .term-card:hover .card-quick-actions { display: flex; }
+    body.admin-mode .term-card:hover .card-quick-actions { display: flex; }
 
     /* Right Detail View */
     .detail-panel {
@@ -508,7 +556,7 @@
       color: var(--primary);
     }
 
-    /* Modal */
+    /* Modals */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -531,6 +579,7 @@
       flex-direction: column;
       overflow: hidden;
     }
+    .modal-sm { max-width: 520px; }
     .modal-header {
       padding: 16px 22px;
       border-bottom: 1px solid var(--border);
@@ -538,13 +587,17 @@
       justify-content: space-between;
       align-items: center;
     }
-    .modal-header h3 { margin: 0; font-size: 1.15rem; }
+    .modal-header h3 { margin: 0; font-size: 1.12rem; }
     .modal-body {
       padding: 20px 22px;
       overflow-y: auto;
       display: grid;
       grid-template-columns: 1.15fr 0.85fr;
       gap: 20px;
+    }
+    .modal-body-single {
+      padding: 20px 22px;
+      overflow-y: auto;
     }
     .form-group { margin-bottom: 14px; }
     .form-row {
@@ -559,22 +612,22 @@
       margin-bottom: 5px;
       color: var(--text);
     }
-    input[type="text"], textarea, select {
+    input[type="text"], input[type="email"], input[type="password"], textarea, select {
       width: 100%;
       padding: 9px 12px;
       border: 1px solid var(--border);
       border-radius: 8px;
       font-family: inherit;
-      font-size: 0.92rem;
+      font-size: 0.91rem;
       color: var(--text);
       background: #fff;
     }
-    input[type="text"]:focus, textarea:focus, select:focus {
+    input:focus, textarea:focus, select:focus {
       outline: none;
       border-color: var(--primary);
       box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
     }
-    textarea { resize: vertical; min-height: 84px; }
+    textarea { resize: vertical; min-height: 82px; }
 
     .latex-toolbar {
       display: flex;
@@ -630,6 +683,18 @@
       background: var(--surface-alt);
     }
 
+    .code-snippet {
+      background: #0f172a;
+      color: #e2e8f0;
+      padding: 12px;
+      border-radius: 8px;
+      font-family: monospace;
+      font-size: 0.8rem;
+      overflow-x: auto;
+      white-space: pre;
+      line-height: 1.45;
+    }
+
     .empty-state {
       text-align: center;
       padding: 60px 20px;
@@ -664,28 +729,29 @@
     }
 
     @media (max-width: 920px) {
-      .main-container {
-        grid-template-columns: 1fr;
-      }
-      .list-panel {
-        position: static;
-        max-height: 360px;
-      }
-      .modal-body {
-        grid-template-columns: 1fr;
-      }
+      .main-container { grid-template-columns: 1fr; }
+      .list-panel { position: static; max-height: 360px; }
+      .modal-body { grid-template-columns: 1fr; }
     }
   </style>
 </head>
 <body>
+
+<div class="setup-banner" id="setupBanner">
+  <span>☁️ 현재 <strong>로컬 임시 모드</strong>로 실행 중입니다. Firebase 프로젝트를 연결하면 모든 방문자에게 실시간으로 사전이 공유됩니다.</span>
+  <button class="btn-secondary btn-sm" id="bannerConfigBtn">⚙️ Firebase 연결 설정</button>
+</div>
 
 <header>
   <div class="header-inner">
     <div class="brand">
       <div class="brand-icon">&Sigma;</div>
       <div>
-        <h1>온라인 수학 사전</h1>
-        <span>LaTeX 수식 · 도형 그래픽 · 중·고등 핵심 용어집</span>
+        <h1>
+          온라인 수학 사전
+          <span class="sync-pill local" id="syncBadge">로컬 모드</span>
+        </h1>
+        <span class="sub">Firebase 실시간 DB · LaTeX 수식 · 중·고등 핵심 용어집</span>
       </div>
     </div>
 
@@ -696,15 +762,17 @@
     </div>
 
     <div class="header-actions">
-      <button class="btn-primary" id="openNewModalBtn">+ 새 용어 등록</button>
+      <button class="btn-primary" id="openNewModalBtn" style="display:none;">+ 새 용어 등록</button>
+      <button class="btn-admin" id="authActionBtn">🔒 관리자 로그인</button>
       <div style="position:relative;">
-        <button class="btn-secondary" id="dataMenuBtn">데이터 관리 ▾</button>
+        <button class="btn-secondary" id="dataMenuBtn">설정 및 관리 ▾</button>
         <div class="dropdown-menu" id="dataDropdown">
-          <button class="dropdown-item" id="exportJsonBtn">📥 JSON 파일로 내보내기</button>
+          <button class="dropdown-item" id="openConfigModalBtn">☁️ Firebase 연결 설정</button>
+          <button class="dropdown-item" id="seedFirebaseBtn" style="display:none;">⬆️ 기본 용어 28종 DB에 일괄 업로드</button>
+          <hr style="border:none;border-top:1px solid var(--border);margin:4px 0;">
+          <button class="dropdown-item" id="exportJsonBtn">📥 JSON 백업 내보내기</button>
           <button class="dropdown-item" id="importJsonBtn">📤 JSON 파일 불러오기</button>
           <input type="file" id="jsonFileInput" accept=".json" style="display:none;" />
-          <hr style="border:none;border-top:1px solid var(--border);margin:4px 0;">
-          <button class="dropdown-item danger" id="resetDefaultBtn">🔄 기본 중·고등 용어 초기화</button>
         </div>
       </div>
     </div>
@@ -747,11 +815,11 @@
   </aside>
 
   <section class="detail-panel" id="detailPanel">
-    <div class="empty-state">용어를 선택하거나 새 용어를 등록해 주세요.</div>
+    <div class="empty-state">용어를 불러오는 중입니다...</div>
   </section>
 </main>
 
-<!-- Add/Edit Modal -->
+<!-- 1. Add/Edit Term Modal -->
 <div class="modal-backdrop" id="termModal">
   <div class="modal">
     <div class="modal-header">
@@ -826,7 +894,7 @@
         </div>
 
         <div class="form-group">
-          <label>그림 첨부 (로컬 이미지 업로드 또는 외부 URL)</label>
+          <label>그림 첨부 (Firebase Storage 자동 업로드 또는 외부 URL)</label>
           <div style="display:flex;gap:8px;align-items:center;margin-bottom:6px;">
             <input type="file" id="imageFileInput" accept="image/*" style="font-size:0.84rem;" />
             <button type="button" class="btn-secondary btn-sm" id="clearImageBtn">그림 제거</button>
@@ -848,16 +916,106 @@
     </div>
     <div class="modal-footer">
       <button type="button" class="btn-secondary" id="cancelModalBtn">취소</button>
-      <button type="button" class="btn-primary" id="saveTermBtn">저장하기</button>
+      <button type="button" class="btn-primary" id="saveTermBtn">클라우드에 저장하기</button>
+    </div>
+  </div>
+</div>
+
+<!-- 2. Firebase Config Modal -->
+<div class="modal-backdrop" id="configModal">
+  <div class="modal modal-sm">
+    <div class="modal-header">
+      <h3>☁️ Firebase 프로젝트 연결 설정</h3>
+      <button class="btn-secondary btn-sm" id="closeConfigBtn">✕</button>
+    </div>
+    <div class="modal-body-single">
+      <p style="font-size:0.86rem;color:var(--text-muted);margin-top:0;">
+        Firebase 콘솔 → <strong>프로젝트 설정 → 일반 → 내 앱(웹)</strong>에서 발급받은 <code>firebaseConfig</code> 객체를 아래에 그대로 붙여넣으세요. (코드 상단의 <code>HARDCODED_FIREBASE_CONFIG</code>에 직접 입력해 배포할 수도 있습니다.)
+      </p>
+      <div class="form-group">
+        <label for="firebaseConfigInput">firebaseConfig 붙여넣기 (JS 객체 또는 JSON)</label>
+        <textarea id="firebaseConfigInput" rows="8" style="font-family:monospace;font-size:0.82rem;" placeholder='{
+  "apiKey": "AIzaSy...",
+  "authDomain": "your-project.firebaseapp.com",
+  "projectId": "your-project",
+  "storageBucket": "your-project.appspot.com",
+  "messagingSenderId": "123456789",
+  "appId": "1:123456789:web:abcdef"
+}'></textarea>
+      </div>
+
+      <details style="font-size:0.82rem;color:var(--text-muted);background:var(--surface-alt);padding:10px 12px;border-radius:8px;">
+        <summary style="cursor:pointer;font-weight:600;color:var(--text);">📌 권장 Firestore 보안 규칙 (누구나 읽기 / 로그인 관리자만 쓰기)</summary>
+        <div class="code-snippet" style="margin-top:8px;">rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /math_terms/{docId} {
+      allow read: if true;
+      allow write: if request.auth != null;
+    }
+  }
+}</div>
+      </details>
+    </div>
+    <div class="modal-footer">
+      <button type="button" class="btn-danger btn-sm" id="disconnectFirebaseBtn" style="margin-right:auto;">연결 해제</button>
+      <button type="button" class="btn-secondary" id="cancelConfigBtn">닫기</button>
+      <button type="button" class="btn-primary" id="saveConfigBtn">저장 및 연결</button>
+    </div>
+  </div>
+</div>
+
+<!-- 3. Admin Login Modal -->
+<div class="modal-backdrop" id="loginModal">
+  <div class="modal modal-sm">
+    <div class="modal-header">
+      <h3>🔒 관리자 로그인</h3>
+      <button class="btn-secondary btn-sm" id="closeLoginBtn">✕</button>
+    </div>
+    <div class="modal-body-single">
+      <p style="font-size:0.86rem;color:var(--text-muted);margin-top:0;">
+        Firebase Authentication에 등록된 관리자 이메일과 비밀번호로 로그인하면 용어 추가·수정·삭제 버튼이 활성화됩니다.
+      </p>
+      <div class="form-group">
+        <label for="adminEmail">관리자 이메일</label>
+        <input type="email" id="adminEmail" placeholder="admin@example.com" />
+      </div>
+      <div class="form-group">
+        <label for="adminPassword">비밀번호</label>
+        <input type="password" id="adminPassword" placeholder="비밀번호 입력" />
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button type="button" class="btn-secondary" id="cancelLoginBtn">취소</button>
+      <button type="button" class="btn-primary" id="submitLoginBtn">로그인</button>
     </div>
   </div>
 </div>
 
 <div class="toast" id="toast"></div>
 
-<script>
-(function() {
-  const STORAGE_KEY = 'math_dictionary_terms_v3';
+<script type="module">
+  import { initializeApp, getApps, deleteApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+  import { getFirestore, collection, doc, setDoc, deleteDoc, onSnapshot, writeBatch, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+  import { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+  import { getStorage, ref as storageRef, uploadBytes, getDownloadURL } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-storage.js";
+
+  // =========================================================================
+  // [배포용 설정] GitHub Pages 등에 올릴 때 아래 객체에 본인 Firebase 설정을
+  // 직접 적어두면, 방문자 누구나 별도 설정 없이 바로 DB 데이터를 볼 수 있습니다.
+  // =========================================================================
+  const HARDCODED_FIREBASE_CONFIG = {
+    apiKey: "",
+    authDomain: "",
+    projectId: "",
+    storageBucket: "",
+    messagingSenderId: "",
+    appId: ""
+  };
+
+  const LOCAL_STORAGE_KEY = 'math_dictionary_terms_v3';
+  const CONFIG_STORAGE_KEY = 'math_dictionary_firebase_cfg_v1';
+  const COLLECTION_NAME = 'math_terms';
 
   // Built-in SVG diagrams
   const SVG_PYTHAGORAS = `<svg viewBox="0 0 320 200" width="280" height="175" xmlns="http://www.w3.org/2000/svg">
@@ -930,373 +1088,37 @@
   </svg>`;
 
   const DEFAULT_TERMS = [
-    {
-      id: 't1',
-      name: '소인수분해',
-      en: 'Prime Factorization',
-      level: '중등',
-      category: '수와 연산',
-      definition: '1보다 큰 자연수를 그 수의 소인수(소수인 인수)들만의 곱으로 나타내는 것이다. 순서를 생각하지 않으면 소인수분해하는 방법은 오직 한 가지뿐이다.',
-      formula: '$$N = p_1^{a_1} \\times p_2^{a_2} \\times \\cdots \\times p_k^{a_k}$$',
-      example: '$72 = 2^3 \\times 3^2$ 이며, 이때 $72$의 약수의 개수는 $(3+1)(2+1) = 12$개이다.',
-      image: '',
-      caption: '',
-      tags: ['소수', '약수', '자연수']
-    },
-    {
-      id: 't2',
-      name: '최대공약수와 최소공배수',
-      en: 'GCD and LCM',
-      level: '중등',
-      category: '수와 연산',
-      definition: '두 개 이상의 자연수의 공통인 약수 중 가장 큰 수를 최대공약수($G$), 공통인 배수 중 가장 작은 수를 최소공배수($L$)라 한다.',
-      formula: '$$A = aG,\\; B = bG \\quad (a, b\\text{는 서로소}) \\implies L = abG,\\quad AB = GL$$',
-      example: '$12 = 2^2 \\times 3$, $18 = 2 \\times 3^2$ 일 때 최대공약수는 $2 \\times 3 = 6$, 최소공배수는 $2^2 \\times 3^2 = 36$이다.',
-      image: '',
-      caption: '',
-      tags: ['공약수', '공배수', '서로소']
-    },
-    {
-      id: 't3',
-      name: '일차함수와 기울기',
-      en: 'Linear Function and Slope',
-      level: '중등',
-      category: '함수·해석',
-      definition: '함수 $y = f(x)$에서 $y$가 $x$에 관한 일차식 $y = ax + b$ ($a \\neq 0$)로 나타내어질 때 이 함수를 일차함수라 한다. $a$는 직선의 기울기, $b$는 $y$절편이다.',
-      formula: '$$a = \\frac{y_2 - y_1}{x_2 - x_1} = \\frac{\\Delta y}{\\Delta x}$$',
-      example: '두 점 $(1, 3), (4, 9)$를 지나는 직선의 기울기는 $\\frac{9-3}{4-1} = 2$이고, 식은 $y = 2x + 1$이다.',
-      image: '',
-      caption: '',
-      tags: ['직선', '기울기', '절편']
-    },
-    {
-      id: 't4',
-      name: '피타고라스의 정리',
-      en: 'Pythagorean Theorem',
-      level: '중등',
-      category: '기하·도형',
-      definition: '직각삼각형에서 직각을 낀 두 변의 길이를 각각 $a, b$라 하고 빗변의 길이를 $c$라 하면, $a^2 + b^2 = c^2$ 이 성립한다.',
-      formula: '$$a^2 + b^2 = c^2$$',
-      example: '세 변의 길이가 $(3, 4, 5)$, $(5, 12, 13)$, $(8, 15, 17)$인 삼각형은 모두 직각삼각형이다.',
-      image: SVG_PYTHAGORAS,
-      caption: '직각삼각형의 세 변 사이의 관계',
-      tags: ['직각삼각형', '빗변', '기하학']
-    },
-    {
-      id: 't5',
-      name: '원주각과 중심각',
-      en: 'Inscribed Angle and Central Angle',
-      level: '중등',
-      category: '기하·도형',
-      definition: '한 원에서 한 호에 대한 원주각의 크기는 그 호에 대한 중심각의 크기의 $\\frac{1}{2}$이다. 특히 반원에 대한 원주각의 크기는 $90^\\circ$이다.',
-      formula: '$$\\angle APB = \\frac{1}{2} \\angle AOB$$',
-      example: '중심각의 크기가 $120^\\circ$인 부채꼴의 호에 대한 원주각의 크기는 $60^\\circ$이다.',
-      image: SVG_INSCRIBED_ANGLE,
-      caption: '동일한 호에 대한 중심각(2θ)과 원주각(θ)',
-      tags: ['원', '원주각', '중심각']
-    },
-    {
-      id: 't6',
-      name: '곱셈 공식과 인수분해',
-      en: 'Polynomial Identities & Factorization',
-      level: '중등',
-      category: '대수·방정식',
-      definition: '다항식의 곱을 전개하여 하나의 다항식으로 나타내는 것을 전개, 반대로 하나의 다항식을 두 개 이상의 인수의 곱으로 나타내는 것을 인수분해라 한다.',
-      formula: '$$(a \\pm b)^2 = a^2 \\pm 2ab + b^2, \\qquad a^2 - b^2 = (a+b)(a-b)$$',
-      example: '곱셈 공식의 변형: $a^2 + b^2 = (a+b)^2 - 2ab = (a-b)^2 + 2ab$',
-      image: '',
-      caption: '',
-      tags: ['다항식', '완전제곱식', '합차공식']
-    },
-    {
-      id: 't7',
-      name: '이차방정식의 근의 공식과 판별식',
-      en: 'Quadratic Formula and Discriminant',
-      level: '중등',
-      category: '대수·방정식',
-      definition: '이차방정식 $ax^2 + bx + c = 0$ ($a \\neq 0$)의 해는 근의 공식으로 구할 수 있으며, 근호 안의 식 $D = b^2 - 4ac$의 부호로 근의 개수를 판별한다.',
-      formula: '$$x = \\frac{-b \\pm \\sqrt{b^2 - 4ac}}{2a}, \\qquad D = b^2 - 4ac$$',
-      example: '$D > 0$이면 서로 다른 두 실근, $D = 0$이면 중근, $D < 0$이면 실근이 없다(서로 다른 두 허근).',
-      image: '',
-      caption: '',
-      tags: ['이차방정식', '판별식', '근의 공식']
-    },
-    {
-      id: 't8',
-      name: '이차함수의 그래프와 꼭짓점',
-      en: 'Quadratic Function Graph & Vertex',
-      level: '중등',
-      category: '함수·해석',
-      definition: '이차함수 $y = a(x-p)^2 + q$ ($a \\neq 0$)의 그래프는 포물선이며, 직선 $x = p$를 축으로 하고 점 $(p, q)$를 꼭짓점으로 한다.',
-      formula: '$$y = ax^2 + bx + c = a\\left(x + \\frac{b}{2a}\\right)^2 - \\frac{b^2 - 4ac}{4a}$$',
-      example: '$a > 0$이면 아래로 볼록하여 $x=p$에서 최솟값 $q$를 갖고, $a < 0$이면 위로 볼록하여 최댓값 $q$를 갖는다.',
-      image: SVG_QUADRATIC,
-      caption: '이차함수 포물선의 축과 꼭짓점',
-      tags: ['포물선', '꼭짓점', '최댓값', '최솟값']
-    },
-    {
-      id: 't9',
-      name: '삼각비',
-      en: 'Trigonometric Ratios',
-      level: '중등',
-      category: '기하·도형',
-      definition: '직각삼각형에서 한 예각 $A$의 크기가 정해지면 세 변의 길이의 비는 삼각형의 크기에 관계없이 일정하며, 이를 사인($\\sin A$), 코사인($\\cos A$), 탄젠트($\\tan A$)라 한다.',
-      formula: '$$\\sin A = \\frac{\\text{높이}}{\\text{빗변}}, \\quad \\cos A = \\frac{\\text{밑변}}{\\text{빗변}}, \\quad \\tan A = \\frac{\\text{높이}}{\\text{밑변}}$$',
-      example: '$\\sin 30^\\circ = \\frac{1}{2}$, $\\cos 60^\\circ = \\frac{1}{2}$, $\\tan 45^\\circ = 1$ 이다.',
-      image: '',
-      caption: '',
-      tags: ['사인', '코사인', '탄젠트', '특수각']
-    },
-    {
-      id: 't10',
-      name: '대푯값과 산포도',
-      en: 'Measures of Central Tendency & Dispersion',
-      level: '중등',
-      category: '확률과 통계',
-      definition: '자료 전체의 중심 경향을 나타내는 값을 대푯값(평균, 중앙값, 최빈값)이라 하고, 변량들이 대푯값 주위에 흩어져 있는 정도를 하나의 수로 나타낸 값을 산포도(분산, 표준편차)라 한다.',
-      formula: '$$\\text{분산 } \\sigma^2 = \\frac{1}{n}\\sum_{i=1}^{n}(x_i - m)^2, \\qquad \\text{표준편차 } \\sigma = \\sqrt{\\sigma^2}$$',
-      example: '편차(변량 $-$ 평균)의 총합은 항상 $0$이다.',
-      image: '',
-      caption: '',
-      tags: ['평균', '분산', '표준편차', '통계']
-    },
-    {
-      id: 't11',
-      name: '나머지정리와 인수정리',
-      en: 'Remainder Theorem and Factor Theorem',
-      level: '고등',
-      category: '대수·방정식',
-      definition: '다항식 $P(x)$를 일차식 $x - \\alpha$로 나누었을 때의 나머지는 $P(\\alpha)$와 같다(나머지정리). 특히 $P(\\alpha) = 0$이면 $P(x)$는 $x - \\alpha$로 나누어떨어진다(인수정리).',
-      formula: '$$P(x) = (x - \\alpha)Q(x) + P(\\alpha)$$',
-      example: '$P(x) = x^3 - 2x + 1$을 $x - 2$로 나눈 나머지는 $P(2) = 8 - 4 + 1 = 5$이다.',
-      image: '',
-      caption: '',
-      tags: ['다항식', '나머지정리', '인수정리']
-    },
-    {
-      id: 't12',
-      name: '복소수와 허수단위',
-      en: 'Complex Numbers and Imaginary Unit',
-      level: '고등',
-      category: '수와 연산',
-      definition: '제곱하여 $-1$이 되는 새로운 수를 허수단위 $i$ ($i^2 = -1$)로 정의하고, 두 실수 $a, b$에 대하여 $a + bi$ 꼴로 나타내어지는 수를 복소수라 한다.',
-      formula: '$$z = a + bi, \\quad \\bar{z} = a - bi \\implies z\\bar{z} = a^2 + b^2$$',
-      example: '$i^1 = i,\\; i^2 = -1,\\; i^3 = -i,\\; i^4 = 1$ 로 주기가 $4$인 순환성을 갖는다.',
-      image: '',
-      caption: '',
-      tags: ['복소수', '허수', '켤레복소수']
-    },
-    {
-      id: 't13',
-      name: '드모르간의 법칙',
-      en: "De Morgan's Laws",
-      level: '고등',
-      category: '집합·명제·수열',
-      definition: '전체집합 $U$의 두 부분집합 $A, B$에 대하여 합집합의 여집합은 각각의 여집합의 교집합과 같고, 교집합의 여집합은 각각의 여집합의 합집합과 같다.',
-      formula: '$$(A \\cup B)^c = A^c \\cap B^c, \\qquad (A \\cap B)^c = A^c \\cup B^c$$',
-      example: '명제에서도 부정 연산에 대해 $\\sim(p \\lor q) \\equiv (\\sim p) \\land (\\sim q)$ 로 동일하게 적용된다.',
-      image: '',
-      caption: '',
-      tags: ['집합', '여집합', '합집합', '교집합']
-    },
-    {
-      id: 't14',
-      name: '명제의 역·이·대우',
-      en: 'Converse, Inverse, and Contrapositive',
-      level: '고등',
-      category: '집합·명제·수열',
-      definition: '명제 $p \\to q$에 대하여 역은 $q \\to p$, 이는 $\\sim p \\to \\sim q$, 대우는 $\\sim q \\to \\sim p$이다. 원래 명제와 그 대우의 참·거짓은 항상 일치한다.',
-      formula: '$$(p \\to q) \\iff (\\sim q \\to \\sim p)$$',
-      example: '"$n^2$이 짝수이면 $n$도 짝수이다"를 증명할 때 대우인 "$n$이 홀수이면 $n^2$도 홀수이다"를 이용한다.',
-      image: '',
-      caption: '',
-      tags: ['명제', '대우', '필요충분조건']
-    },
-    {
-      id: 't15',
-      name: '산술평균과 기하평균의 관계',
-      en: 'AM-GM Inequality',
-      level: '고등',
-      category: '대수·방정식',
-      definition: '$a > 0, b > 0$일 때, 산술평균 $\\frac{a+b}{2}$는 항상 기하평균 $\\sqrt{ab}$보다 크거나 같으며, 등호는 $a = b$일 때 성립한다.',
-      formula: '$$\\frac{a + b}{2} \\ge \\sqrt{ab} \\quad (a > 0,\\; b > 0)$$',
-      example: '$x > 0$일 때 $x + \\frac{4}{x} \\ge 2\\sqrt{x \\cdot \\frac{4}{x}} = 4$ (등호는 $x=2$일 때 성립).',
-      image: '',
-      caption: '',
-      tags: ['절대부등식', '산술기하', '최솟값']
-    },
-    {
-      id: 't16',
-      name: '순열과 조합',
-      en: 'Permutation and Combination',
-      level: '고등',
-      category: '확률과 통계',
-      definition: '서로 다른 $n$개에서 $r$개를 택하여 일렬로 나열하는 경우의 수를 순열($_nP_r$), 순서를 생각하지 않고 택하는 경우의 수를 조합($_nC_r$)이라 한다.',
-      formula: '$$_nP_r = \\frac{n!}{(n-r)!}, \\qquad _nC_r = \\frac{_nP_r}{r!} = \\frac{n!}{r!(n-r)!}$$',
-      example: '$_5P_2 = 5 \\times 4 = 20$, $_5C_2 = \\frac{5 \\times 4}{2 \\times 1} = 10$ 이다.',
-      image: '',
-      caption: '',
-      tags: ['경우의 수', '순열', '조합', '팩토리얼']
-    },
-    {
-      id: 't17',
-      name: '지수와 로그의 성질',
-      en: 'Properties of Exponents and Logarithms',
-      level: '고등',
-      category: '수와 연산',
-      definition: '$a > 0, a \\neq 1, N > 0$일 때 $a^x = N$을 만족시키는 실수 $x$를 $a$를 밑으로 하는 $N$의 로그라 하고 $x = \\log_a N$으로 나타낸다.',
-      formula: '$$\\log_a(xy) = \\log_a x + \\log_a y, \\qquad \\log_a b = \\frac{\\log_c b}{\\log_c a}$$',
-      example: '$2^3 = 8 \\iff \\log_2 8 = 3$ 이며, 상용로그는 밑이 $10$인 로그 $\\log_{10} N$이다.',
-      image: '',
-      caption: '',
-      tags: ['지수', '로그', '밑변환공식']
-    },
-    {
-      id: 't18',
-      name: '삼각함수와 단위원',
-      en: 'Trigonometric Functions & Unit Circle',
-      level: '고등',
-      category: '함수·해석',
-      definition: '좌표평면의 원점을 중심으로 하고 반지름의 길이가 $1$인 단위원 위의 동경이 나타내는 각을 $\\theta$라 할 때, 교점 $P(x, y)$에 대하여 $\\cos\\theta = x$, $\\sin\\theta = y$, $\\tan\\theta = \\frac{y}{x}$로 정의한다.',
-      formula: '$$\\sin^2\\theta + \\cos^2\\theta = 1, \\qquad \\tan\\theta = \\frac{\\sin\\theta}{\\cos\\theta}$$',
-      example: '호도법에서 $180^\\circ = \\pi\\text{ rad}$ 이며, $\\sin(\\pi - \\theta) = \\sin\\theta$ 이다.',
-      image: SVG_UNIT_CIRCLE,
-      caption: '단위원 위의 점 P(cosθ, sinθ)로 정의되는 삼각함수',
-      tags: ['삼각함수', '단위원', '호도법']
-    },
-    {
-      id: 't19',
-      name: '사인법칙과 코사인법칙',
-      en: 'Law of Sines and Law of Cosines',
-      level: '고등',
-      category: '기하·도형',
-      definition: '$\\triangle ABC$의 외접원의 반지름의 길이를 $R$이라 할 때 각 변과 대각의 사인값의 비는 $2R$로 일정하며(사인법칙), 세 변과 한 각 사이에는 코사인법칙이 성립한다.',
-      formula: '$$\\frac{a}{\\sin A} = \\frac{b}{\\sin B} = \\frac{c}{\\sin C} = 2R, \\qquad a^2 = b^2 + c^2 - 2bc\\cos A$$',
-      example: '$A = 90^\\circ$이면 $\\cos 90^\\circ = 0$이므로 코사인법칙은 피타고라스의 정리 $a^2 = b^2 + c^2$이 된다.',
-      image: '',
-      caption: '',
-      tags: ['사인법칙', '코사인법칙', '외접원']
-    },
-    {
-      id: 't20',
-      name: '등차수열과 등비수열의 합',
-      en: 'Arithmetic & Geometric Series',
-      level: '고등',
-      category: '집합·명제·수열',
-      definition: '첫째항이 $a$, 공차가 $d$인 등차수열의 제$n$항까지의 합과, 첫째항이 $a$, 공비가 $r$ ($r \\neq 1$)인 등비수열의 제$n$항까지의 합 공식이다.',
-      formula: '$$S_n = \\frac{n\\{2a + (n-1)d\\}}{2} \\quad (\\text{등차}), \\qquad S_n = \\frac{a(1 - r^n)}{1 - r} \\quad (\\text{등비})$$',
-      example: '자연수 거듭제곱의 합: $\\sum_{k=1}^{n} k = \\frac{n(n+1)}{2}$, $\\sum_{k=1}^{n} k^2 = \\frac{n(n+1)(2n+1)}{6}$.',
-      image: '',
-      caption: '',
-      tags: ['수열', '등차수열', '등비수열', '시그마']
-    },
-    {
-      id: 't21',
-      name: '함수의 극한과 연속',
-      en: 'Limit and Continuity of a Function',
-      level: '고등',
-      category: '함수·해석',
-      definition: '함수 $f(x)$에서 $x$가 $a$에 한없이 가까워질 때 $f(x)$의 값이 일정한 값 $L$에 가까워지면 $\\lim_{x \\to a} f(x) = L$이라 한다. 극한값과 함숫값 $f(a)$가 같을 때 $x=a$에서 연속이라 한다.',
-      formula: '$$\\lim_{x \\to a^-} f(x) = \\lim_{x \\to a^+} f(x) = f(a)$$',
-      example: '다항함수는 모든 실수 구간 $(-\\infty, \\infty)$에서 연속이다.',
-      image: '',
-      caption: '',
-      tags: ['극한', '연속', '좌극한', '우극한']
-    },
-    {
-      id: 't22',
-      name: '미분계수와 접선의 기울기',
-      en: 'Derivative and Slope of Tangent',
-      level: '고등',
-      category: '함수·해석',
-      definition: '함수 $y = f(x)$의 $x = a$에서의 순간변화율을 미분계수 $f\'(a)$라 하며, 기하학적으로는 곡선 $y = f(x)$ 위의 점 $(a, f(a))$에서의 접선의 기울기를 의미한다.',
-      formula: '$$f\'(a) = \\lim_{h \\to 0} \\frac{f(a+h) - f(a)}{h} = \\lim_{x \\to a} \\frac{f(x) - f(a)}{x - a}$$',
-      example: '$f(x) = x^n$의 도함수는 $f\'(x) = nx^{n-1}$ 이다.',
-      image: SVG_DERIVATIVE,
-      caption: '곡선 y = f(x) 위의 점 (a, f(a))에서의 접선과 미분계수',
-      tags: ['미분', '도함수', '접선', '순간변화율']
-    },
-    {
-      id: 't23',
-      name: '정적분과 넓이',
-      en: 'Definite Integral and Area',
-      level: '고등',
-      category: '함수·해석',
-      definition: '닫힌구간 $[a, b]$에서 연속인 함수 $f(x)$의 한 부정적분을 $F(x)$라 할 때, 정적분 $\\int_{a}^{b} f(x)\\,dx$는 $F(b) - F(a)$로 계산되며 $f(x) \\ge 0$일 때 곡선과 $x$축 사이의 넓이와 같다.',
-      formula: '$$\\int_{a}^{b} f(x)\\,dx = \\Big[ F(x) \\Big]_{a}^{b} = F(b) - F(a)$$',
-      example: '$\\int_{0}^{2} 3x^2\\,dx = [x^3]_{0}^{2} = 8 - 0 = 8$ 이다.',
-      image: SVG_INTEGRAL,
-      caption: '구간 [a, b]에서 곡선 y = f(x)와 x축 사이의 넓이',
-      tags: ['정적분', '부정적분', '미적분학의 기본정리']
-    },
-    {
-      id: 't24',
-      name: '합성함수의 미분법 (연쇄법칙)',
-      en: 'Chain Rule',
-      level: '심화',
-      category: '함수·해석',
-      definition: '두 미분가능한 함수 $y = f(u)$, $u = g(x)$에 대하여 합성함수 $y = f(g(x))$의 도함수는 겉함수의 도함수와 속함수의 도함수의 곱으로 구한다.',
-      formula: '$$\\frac{dy}{dx} = \\frac{dy}{du} \\cdot \\frac{du}{dx} \\iff \\{f(g(x))\\}\' = f\'(g(x))g\'(x)$$',
-      example: '$y = (3x^2 + 1)^4$ 의 도함수는 $y\' = 4(3x^2 + 1)^3 \\cdot 6x = 24x(3x^2 + 1)^3$ 이다.',
-      image: '',
-      caption: '',
-      tags: ['연쇄법칙', '합성함수', '미적분']
-    },
-    {
-      id: 't25',
-      name: '부분적분법',
-      en: 'Integration by Parts',
-      level: '심화',
-      category: '함수·해석',
-      definition: '두 함수 $f(x), g(x)$가 미분가능할 때, 곱의 미분법 $\\{f(x)g(x)\\}\' = f\'(x)g(x) + f(x)g\'(x)$의 양변을 적분하여 얻는 적분 공식이다.',
-      formula: '$$\\int f(x)g\'(x)\\,dx = f(x)g(x) - \\int f\'(x)g(x)\\,dx$$',
-      example: '$\\int x e^x\\,dx = x e^x - \\int 1 \\cdot e^x\\,dx = (x - 1)e^x + C$.',
-      image: '',
-      caption: '',
-      tags: ['부분적분', '적분법', '미적분']
-    },
-    {
-      id: 't26',
-      name: '조건부확률과 베이즈 정리',
-      en: 'Conditional Probability & Bayes Theorem',
-      level: '심화',
-      category: '확률과 통계',
-      definition: '사건 $A$가 일어났다는 가정하에 사건 $B$가 일어날 확률을 조건부확률 $P(B|A)$라 한다.',
-      formula: '$$P(B|A) = \\frac{P(A \\cap B)}{P(A)} \\quad (P(A) > 0)$$',
-      example: '곱셈정리: $P(A \\cap B) = P(A)P(B|A) = P(B)P(A|B)$.',
-      image: '',
-      caption: '',
-      tags: ['조건부확률', '곱셈정리', '확률']
-    },
-    {
-      id: 't27',
-      name: '이항분포와 정규분포',
-      en: 'Binomial & Normal Distribution',
-      level: '심화',
-      category: '확률과 통계',
-      definition: '확률변수 $X$가 이항분포 $B(n, p)$를 따를 때 $n$이 충분히 크면 근사적으로 정규분포 $N(np, npq)$를 따르며, 표준화 변수 $Z = \\frac{X - m}{\\sigma}$는 표준정규분포 $N(0, 1)$을 따른다.',
-      formula: '$$E(X) = np, \\quad V(X) = npq \\quad (q = 1 - p), \\qquad Z = \\frac{X - m}{\\sigma}$$',
-      example: '정규분포 곡선은 직선 $x = m$에 대하여 대칭인 종 모양이며 전체 넓이는 $1$이다.',
-      image: '',
-      caption: '',
-      tags: ['이항분포', '정규분포', '표준화']
-    },
-    {
-      id: 't28',
-      name: '벡터의 내적',
-      en: 'Dot Product of Vectors',
-      level: '심화',
-      category: '기하·도형',
-      definition: '영벡터가 아닌 두 벡터 $\\vec{a}, \\vec{b}$가 이루는 각의 크기를 $\\theta$ ($0^\\circ \\le \\theta \\le 180^\\circ$)라 할 때, $|\\vec{a}||\\vec{b}|\\cos\\theta$를 두 벡터의 내적이라 한다.',
-      formula: '$$\\vec{a} \\cdot \\vec{b} = |\\vec{a}||\\vec{b}|\\cos\\theta = a_1 b_1 + a_2 b_2$$',
-      example: '두 영벡터가 아닌 벡터가 서로 수직($\\theta = 90^\\circ$)일 필요충분조건은 $\\vec{a} \\cdot \\vec{b} = 0$ 이다.',
-      image: '',
-      caption: '',
-      tags: ['벡터', '내적', '수직조건', '기하']
-    }
+    { id: 't1', name: '소인수분해', en: 'Prime Factorization', level: '중등', category: '수와 연산', definition: '1보다 큰 자연수를 그 수의 소인수(소수인 인수)들만의 곱으로 나타내는 것이다. 순서를 생각하지 않으면 소인수분해하는 방법은 오직 한 가지뿐이다.', formula: '$$N = p_1^{a_1} \\times p_2^{a_2} \\times \\cdots \\times p_k^{a_k}$$', example: '$72 = 2^3 \\times 3^2$ 이며, 이때 $72$의 약수의 개수는 $(3+1)(2+1) = 12$개이다.', image: '', caption: '', tags: ['소수', '약수', '자연수'] },
+    { id: 't2', name: '최대공약수와 최소공배수', en: 'GCD and LCM', level: '중등', category: '수와 연산', definition: '두 개 이상의 자연수의 공통인 약수 중 가장 큰 수를 최대공약수($G$), 공통인 배수 중 가장 작은 수를 최소공배수($L$)라 한다.', formula: '$$A = aG,\\; B = bG \\quad (a, b\\text{는 서로소}) \\implies L = abG,\\quad AB = GL$$', example: '$12 = 2^2 \\times 3$, $18 = 2 \\times 3^2$ 일 때 최대공약수는 $2 \\times 3 = 6$, 최소공배수는 $2^2 \\times 3^2 = 36$이다.', image: '', caption: '', tags: ['공약수', '공배수', '서로소'] },
+    { id: 't3', name: '일차함수와 기울기', en: 'Linear Function and Slope', level: '중등', category: '함수·해석', definition: '함수 $y = f(x)$에서 $y$가 $x$에 관한 일차식 $y = ax + b$ ($a \\neq 0$)로 나타내어질 때 이 함수를 일차함수라 한다. $a$는 직선의 기울기, $b$는 $y$절편이다.', formula: '$$a = \\frac{y_2 - y_1}{x_2 - x_1} = \\frac{\\Delta y}{\\Delta x}$$', example: '두 점 $(1, 3), (4, 9)$를 지나는 직선의 기울기는 $\\frac{9-3}{4-1} = 2$이고, 식은 $y = 2x + 1$이다.', image: '', caption: '', tags: ['직선', '기울기', '절편'] },
+    { id: 't4', name: '피타고라스의 정리', en: 'Pythagorean Theorem', level: '중등', category: '기하·도형', definition: '직각삼각형에서 직각을 낀 두 변의 길이를 각각 $a, b$라 하고 빗변의 길이를 $c$라 하면, $a^2 + b^2 = c^2$ 이 성립한다.', formula: '$$a^2 + b^2 = c^2$$', example: '세 변의 길이가 $(3, 4, 5)$, $(5, 12, 13)$, $(8, 15, 17)$인 삼각형은 모두 직각삼각형이다.', image: SVG_PYTHAGORAS, caption: '직각삼각형의 세 변 사이의 관계', tags: ['직각삼각형', '빗변', '기하학'] },
+    { id: 't5', name: '원주각과 중심각', en: 'Inscribed Angle and Central Angle', level: '중등', category: '기하·도형', definition: '한 원에서 한 호에 대한 원주각의 크기는 그 호에 대한 중심각의 크기의 $\\frac{1}{2}$이다. 특히 반원에 대한 원주각의 크기는 $90^\\circ$이다.', formula: '$$\\angle APB = \\frac{1}{2} \\angle AOB$$', example: '중심각의 크기가 $120^\\circ$인 부채꼴의 호에 대한 원주각의 크기는 $60^\\circ$이다.', image: SVG_INSCRIBED_ANGLE, caption: '동일한 호에 대한 중심각(2θ)과 원주각(θ)', tags: ['원', '원주각', '중심각'] },
+    { id: 't6', name: '곱셈 공식과 인수분해', en: 'Polynomial Identities & Factorization', level: '중등', category: '대수·방정식', definition: '다항식의 곱을 전개하여 하나의 다항식으로 나타내는 것을 전개, 반대로 하나의 다항식을 두 개 이상의 인수의 곱으로 나타내는 것을 인수분해라 한다.', formula: '$$(a \\pm b)^2 = a^2 \\pm 2ab + b^2, \\qquad a^2 - b^2 = (a+b)(a-b)$$', example: '곱셈 공식의 변형: $a^2 + b^2 = (a+b)^2 - 2ab = (a-b)^2 + 2ab$', image: '', caption: '', tags: ['다항식', '완전제곱식', '합차공식'] },
+    { id: 't7', name: '이차방정식의 근의 공식과 판별식', en: 'Quadratic Formula and Discriminant', level: '중등', category: '대수·방정식', definition: '이차방정식 $ax^2 + bx + c = 0$ ($a \\neq 0$)의 해는 근의 공식으로 구할 수 있으며, 근호 안의 식 $D = b^2 - 4ac$의 부호로 근의 개수를 판별한다.', formula: '$$x = \\frac{-b \\pm \\sqrt{b^2 - 4ac}}{2a}, \\qquad D = b^2 - 4ac$$', example: '$D > 0$이면 서로 다른 두 실근, $D = 0$이면 중근, $D < 0$이면 실근이 없다(서로 다른 두 허근).', image: '', caption: '', tags: ['이차방정식', '판별식', '근의 공식'] },
+    { id: 't8', name: '이차함수의 그래프와 꼭짓점', en: 'Quadratic Function Graph & Vertex', level: '중등', category: '함수·해석', definition: '이차함수 $y = a(x-p)^2 + q$ ($a \\neq 0$)의 그래프는 포물선이며, 직선 $x = p$를 축으로 하고 점 $(p, q)$를 꼭짓점으로 한다.', formula: '$$y = ax^2 + bx + c = a\\left(x + \\frac{b}{2a}\\right)^2 - \\frac{b^2 - 4ac}{4a}$$', example: '$a > 0$이면 아래로 볼록하여 $x=p$에서 최솟값 $q$를 갖고, $a < 0$이면 위로 볼록하여 최댓값 $q$를 갖는다.', image: SVG_QUADRATIC, caption: '이차함수 포물선의 축과 꼭짓점', tags: ['포물선', '꼭짓점', '최댓값', '최솟값'] },
+    { id: 't9', name: '삼각비', en: 'Trigonometric Ratios', level: '중등', category: '기하·도형', definition: '직각삼각형에서 한 예각 $A$의 크기가 정해지면 세 변의 길이의 비는 삼각형의 크기에 관계없이 일정하며, 이를 사인($\\sin A$), 코사인($\\cos A$), 탄젠트($\\tan A$)라 한다.', formula: '$$\\sin A = \\frac{\\text{높이}}{\\text{빗변}}, \\quad \\cos A = \\frac{\\text{밑변}}{\\text{빗변}}, \\quad \\tan A = \\frac{\\text{높이}}{\\text{밑변}}$$', example: '$\\sin 30^\\circ = \\frac{1}{2}$, $\\cos 60^\\circ = \\frac{1}{2}$, $\\tan 45^\\circ = 1$ 이다.', image: '', caption: '', tags: ['사인', '코사인', '탄젠트', '특수각'] },
+    { id: 't10', name: '대푯값과 산포도', en: 'Measures of Central Tendency & Dispersion', level: '중등', category: '확률과 통계', definition: '자료 전체의 중심 경향을 나타내는 값을 대푯값(평균, 중앙값, 최빈값)이라 하고, 변량들이 대푯값 주위에 흩어져 있는 정도를 하나의 수로 나타낸 값을 산포도(분산, 표준편차)라 한다.', formula: '$$\\text{분산 } \\sigma^2 = \\frac{1}{n}\\sum_{i=1}^{n}(x_i - m)^2, \\qquad \\text{표준편차 } \\sigma = \\sqrt{\\sigma^2}$$', example: '편차(변량 $-$ 평균)의 총합은 항상 $0$이다.', image: '', caption: '', tags: ['평균', '분산', '표준편차', '통계'] },
+    { id: 't11', name: '나머지정리와 인수정리', en: 'Remainder Theorem and Factor Theorem', level: '고등', category: '대수·방정식', definition: '다항식 $P(x)$를 일차식 $x - \\alpha$로 나누었을 때의 나머지는 $P(\\alpha)$와 같다(나머지정리). 특히 $P(\\alpha) = 0$이면 $P(x)$는 $x - \\alpha$로 나누어떨어진다(인수정리).', formula: '$$P(x) = (x - \\alpha)Q(x) + P(\\alpha)$$', example: '$P(x) = x^3 - 2x + 1$을 $x - 2$로 나눈 나머지는 $P(2) = 8 - 4 + 1 = 5$이다.', image: '', caption: '', tags: ['다항식', '나머지정리', '인수정리'] },
+    { id: 't12', name: '복소수와 허수단위', en: 'Complex Numbers and Imaginary Unit', level: '고등', category: '수와 연산', definition: '제곱하여 $-1$이 되는 새로운 수를 허수단위 $i$ ($i^2 = -1$)로 정의하고, 두 실수 $a, b$에 대하여 $a + bi$ 꼴로 나타내어지는 수를 복소수라 한다.', formula: '$$z = a + bi, \\quad \\bar{z} = a - bi \\implies z\\bar{z} = a^2 + b^2$$', example: '$i^1 = i,\\; i^2 = -1,\\; i^3 = -i,\\; i^4 = 1$ 로 주기가 $4$인 순환성을 갖는다.', image: '', caption: '', tags: ['복소수', '허수', '켤레복소수'] },
+    { id: 't13', name: '드모르간의 법칙', en: "De Morgan's Laws", level: '고등', category: '집합·명제·수열', definition: '전체집합 $U$의 두 부분집합 $A, B$에 대하여 합집합의 여집합은 각각의 여집합의 교집합과 같고, 교집합의 여집합은 각각의 여집합의 합집합과 같다.', formula: '$$(A \\cup B)^c = A^c \\cap B^c, \\qquad (A \\cap B)^c = A^c \\cup B^c$$', example: '명제에서도 부정 연산에 대해 $\\sim(p \\lor q) \\equiv (\\sim p) \\land (\\sim q)$ 로 동일하게 적용된다.', image: '', caption: '', tags: ['집합', '여집합', '합집합', '교집합'] },
+    { id: 't14', name: '명제의 역·이·대우', en: 'Converse, Inverse, and Contrapositive', level: '고등', category: '집합·명제·수열', definition: '명제 $p \\to q$에 대하여 역은 $q \\to p$, 이는 $\\sim p \\to \\sim q$, 대우는 $\\sim q \\to \\sim p$이다. 원래 명제와 그 대우의 참·거짓은 항상 일치한다.', formula: '$$(p \\to q) \\iff (\\sim q \\to \\sim p)$$', example: '"$n^2$이 짝수이면 $n$도 짝수이다"를 증명할 때 대우인 "$n$이 홀수이면 $n^2$도 홀수이다"를 이용한다.', image: '', caption: '', tags: ['명제', '대우', '필요충분조건'] },
+    { id: 't15', name: '산술평균과 기하평균의 관계', en: 'AM-GM Inequality', level: '고등', category: '대수·방정식', definition: '$a > 0, b > 0$일 때, 산술평균 $\\frac{a+b}{2}$는 항상 기하평균 $\\sqrt{ab}$보다 크거나 같으며, 등호는 $a = b$일 때 성립한다.', formula: '$$\\frac{a + b}{2} \\ge \\sqrt{ab} \\quad (a > 0,\\; b > 0)$$', example: '$x > 0$일 때 $x + \\frac{4}{x} \\ge 2\\sqrt{x \\cdot \\frac{4}{x}} = 4$ (등호는 $x=2$일 때 성립).', image: '', caption: '', tags: ['절대부등식', '산술기하', '최솟값'] },
+    { id: 't16', name: '순열과 조합', en: 'Permutation and Combination', level: '고등', category: '확률과 통계', definition: '서로 다른 $n$개에서 $r$개를 택하여 일렬로 나열하는 경우의 수를 순열($_nP_r$), 순서를 생각하지 않고 택하는 경우의 수를 조합($_nC_r$)이라 한다.', formula: '$$_nP_r = \\frac{n!}{(n-r)!}, \\qquad _nC_r = \\frac{_nP_r}{r!} = \\frac{n!}{r!(n-r)!}$$', example: '$_5P_2 = 5 \\times 4 = 20$, $_5C_2 = \\frac{5 \\times 4}{2 \\times 1} = 10$ 이다.', image: '', caption: '', tags: ['경우의 수', '순열', '조합', '팩토리얼'] },
+    { id: 't17', name: '지수와 로그의 성질', en: 'Properties of Exponents and Logarithms', level: '고등', category: '수와 연산', definition: '$a > 0, a \\neq 1, N > 0$일 때 $a^x = N$을 만족시키는 실수 $x$를 $a$를 밑으로 하는 $N$의 로그라 하고 $x = \\log_a N$으로 나타낸다.', formula: '$$\\log_a(xy) = \\log_a x + \\log_a y, \\qquad \\log_a b = \\frac{\\log_c b}{\\log_c a}$$', example: '$2^3 = 8 \\iff \\log_2 8 = 3$ 이며, 상용로그는 밑이 $10$인 로그 $\\log_{10} N$이다.', image: '', caption: '', tags: ['지수', '로그', '밑변환공식'] },
+    { id: 't18', name: '삼각함수와 단위원', en: 'Trigonometric Functions & Unit Circle', level: '고등', category: '함수·해석', definition: '좌표평면의 원점을 중심으로 하고 반지름의 길이가 $1$인 단위원 위의 동경이 나타내는 각을 $\\theta$라 할 때, 교점 $P(x, y)$에 대하여 $\\cos\\theta = x$, $\\sin\\theta = y$, $\\tan\\theta = \\frac{y}{x}$로 정의한다.', formula: '$$\\sin^2\\theta + \\cos^2\\theta = 1, \\qquad \\tan\\theta = \\frac{\\sin\\theta}{\\cos\\theta}$$', example: '호도법에서 $180^\\circ = \\pi\\text{ rad}$ 이며, $\\sin(\\pi - \\theta) = \\sin\\theta$ 이다.', image: SVG_UNIT_CIRCLE, caption: '단위원 위의 점 P(cosθ, sinθ)로 정의되는 삼각함수', tags: ['삼각함수', '단위원', '호도법'] },
+    { id: 't19', name: '사인법칙과 코사인법칙', en: 'Law of Sines and Law of Cosines', level: '고등', category: '기하·도형', definition: '$\\triangle ABC$의 외접원의 반지름의 길이를 $R$이라 할 때 각 변과 대각의 사인값의 비는 $2R$로 일정하며(사인법칙), 세 변과 한 각 사이에는 코사인법칙이 성립한다.', formula: '$$\\frac{a}{\\sin A} = \\frac{b}{\\sin B} = \\frac{c}{\\sin C} = 2R, \\qquad a^2 = b^2 + c^2 - 2bc\\cos A$$', example: '$A = 90^\\circ$이면 $\\cos 90^\\circ = 0$이므로 코사인법칙은 피타고라스의 정리 $a^2 = b^2 + c^2$이 된다.', image: '', caption: '', tags: ['사인법칙', '코사인법칙', '외접원'] },
+    { id: 't20', name: '등차수열과 등비수열의 합', en: 'Arithmetic & Geometric Series', level: '고등', category: '집합·명제·수열', definition: '첫째항이 $a$, 공차가 $d$인 등차수열의 제$n$항까지의 합과, 첫째항이 $a$, 공비가 $r$ ($r \\neq 1$)인 등비수열의 제$n$항까지의 합 공식이다.', formula: '$$S_n = \\frac{n\\{2a + (n-1)d\\}}{2} \\quad (\\text{등차}), \\qquad S_n = \\frac{a(1 - r^n)}{1 - r} \\quad (\\text{등비})$$', example: '자연수 거듭제곱의 합: $\\sum_{k=1}^{n} k = \\frac{n(n+1)}{2}$, $\\sum_{k=1}^{n} k^2 = \\frac{n(n+1)(2n+1)}{6}$.', image: '', caption: '', tags: ['수열', '등차수열', '등비수열', '시그마'] },
+    { id: 't21', name: '함수의 극한과 연속', en: 'Limit and Continuity of a Function', level: '고등', category: '함수·해석', definition: '함수 $f(x)$에서 $x$가 $a$에 한없이 가까워질 때 $f(x)$의 값이 일정한 값 $L$에 가까워지면 $\\lim_{x \\to a} f(x) = L$이라 한다. 극한값과 함숫값 $f(a)$가 같을 때 $x=a$에서 연속이라 한다.', formula: '$$\\lim_{x \\to a^-} f(x) = \\lim_{x \\to a^+} f(x) = f(a)$$', example: '다항함수는 모든 실수 구간 $(-\\infty, \\infty)$에서 연속이다.', image: '', caption: '', tags: ['극한', '연속', '좌극한', '우극한'] },
+    { id: 't22', name: '미분계수와 접선의 기울기', en: 'Derivative and Slope of Tangent', level: '고등', category: '함수·해석', definition: '함수 $y = f(x)$의 $x = a$에서의 순간변화율을 미분계수 $f\'(a)$라 하며, 기하학적으로는 곡선 $y = f(x)$ 위의 점 $(a, f(a))$에서의 접선의 기울기를 의미한다.', formula: '$$f\'(a) = \\lim_{h \\to 0} \\frac{f(a+h) - f(a)}{h} = \\lim_{x \\to a} \\frac{f(x) - f(a)}{x - a}$$', example: '$f(x) = x^n$의 도함수는 $f\'(x) = nx^{n-1}$ 이다.', image: SVG_DERIVATIVE, caption: '곡선 y = f(x) 위의 점 (a, f(a))에서의 접선과 미분계수', tags: ['미분', '도함수', '접선', '순간변화율'] },
+    { id: 't23', name: '정적분과 넓이', en: 'Definite Integral and Area', level: '고등', category: '함수·해석', definition: '닫힌구간 $[a, b]$에서 연속인 함수 $f(x)$의 한 부정적분을 $F(x)$라 할 때, 정적분 $\\int_{a}^{b} f(x)\\,dx$는 $F(b) - F(a)$로 계산되며 $f(x) \\ge 0$일 때 곡선과 $x$축 사이의 넓이와 같다.', formula: '$$\\int_{a}^{b} f(x)\\,dx = \\Big[ F(x) \\Big]_{a}^{b} = F(b) - F(a)$$', example: '$\\int_{0}^{2} 3x^2\\,dx = [x^3]_{0}^{2} = 8 - 0 = 8$ 이다.', image: SVG_INTEGRAL, caption: '구간 [a, b]에서 곡선 y = f(x)와 x축 사이의 넓이', tags: ['정적분', '부정적분', '미적분학의 기본정리'] },
+    { id: 't24', name: '합성함수의 미분법 (연쇄법칙)', en: 'Chain Rule', level: '심화', category: '함수·해석', definition: '두 미분가능한 함수 $y = f(u)$, $u = g(x)$에 대하여 합성함수 $y = f(g(x))$의 도함수는 겉함수의 도함수와 속함수의 도함수의 곱으로 구한다.', formula: '$$\\frac{dy}{dx} = \\frac{dy}{du} \\cdot \\frac{du}{dx} \\iff \\{f(g(x))\\}\' = f\'(g(x))g\'(x)$$', example: '$y = (3x^2 + 1)^4$ 의 도함수는 $y\' = 4(3x^2 + 1)^3 \\cdot 6x = 24x(3x^2 + 1)^3$ 이다.', image: '', caption: '', tags: ['연쇄법칙', '합성함수', '미적분'] },
+    { id: 't25', name: '부분적분법', en: 'Integration by Parts', level: '심화', category: '함수·해석', definition: '두 함수 $f(x), g(x)$가 미분가능할 때, 곱의 미분법 $\\{f(x)g(x)\\}\' = f\'(x)g(x) + f(x)g\'(x)$의 양변을 적분하여 얻는 적분 공식이다.', formula: '$$\\int f(x)g\'(x)\\,dx = f(x)g(x) - \\int f\'(x)g(x)\\,dx$$', example: '$\\int x e^x\\,dx = x e^x - \\int 1 \\cdot e^x\\,dx = (x - 1)e^x + C$.', image: '', caption: '', tags: ['부분적분', '적분법', '미적분'] },
+    { id: 't26', name: '조건부확률과 베이즈 정리', en: 'Conditional Probability & Bayes Theorem', level: '심화', category: '확률과 통계', definition: '사건 $A$가 일어났다는 가정하에 사건 $B$가 일어날 확률을 조건부확률 $P(B|A)$라 한다.', formula: '$$P(B|A) = \\frac{P(A \\cap B)}{P(A)} \\quad (P(A) > 0)$$', example: '곱셈정리: $P(A \\cap B) = P(A)P(B|A) = P(B)P(A|B)$.', image: '', caption: '', tags: ['조건부확률', '곱셈정리', '확률'] },
+    { id: 't27', name: '이항분포와 정규분포', en: 'Binomial & Normal Distribution', level: '심화', category: '확률과 통계', definition: '확률변수 $X$가 이항분포 $B(n, p)$를 따를 때 $n$이 충분히 크면 근사적으로 정규분포 $N(np, npq)$를 따르며, 표준화 변수 $Z = \\frac{X - m}{\\sigma}$는 표준정규분포 $N(0, 1)$을 따른다.', formula: '$$E(X) = np, \\quad V(X) = npq \\quad (q = 1 - p), \\qquad Z = \\frac{X - m}{\\sigma}$$', example: '정규분포 곡선은 직선 $x = m$에 대하여 대칭인 종 모양이며 전체 넓이는 $1$이다.', image: '', caption: '', tags: ['이항분포', '정규분포', '표준화'] },
+    { id: 't28', name: '벡터의 내적', en: 'Dot Product of Vectors', level: '심화', category: '기하·도형', definition: '영벡터가 아닌 두 벡터 $\\vec{a}, \\vec{b}$가 이루는 각의 크기를 $\\theta$ ($0^\\circ \\le \\theta \\le 180^\\circ$)라 할 때, $|\\vec{a}||\\vec{b}|\\cos\\theta$를 두 벡터의 내적이라 한다.', formula: '$$\\vec{a} \\cdot \\vec{b} = |\\vec{a}||\\vec{b}|\\cos\\theta = a_1 b_1 + a_2 b_2$$', example: '두 영벡터가 아닌 벡터가 서로 수직($\\theta = 90^\\circ$)일 필요충분조건은 $\\vec{a} \\cdot \\vec{b} = 0$ 이다.', image: '', caption: '', tags: ['벡터', '내적', '수직조건', '기하'] }
   ];
 
-  // State
+  // App State
   let terms = [];
   let selectedId = null;
   let searchQuery = '';
@@ -1305,8 +1127,17 @@
   let activeCategory = 'ALL';
   let lastFocusedTextarea = null;
   let pendingImageBase64 = '';
+  let pendingImageFile = null;
 
-  // Chosung helper
+  // Firebase Runtime State
+  let fbApp = null;
+  let fbDb = null;
+  let fbAuth = null;
+  let fbStorage = null;
+  let unsubscribeSnapshot = null;
+  let isFirebaseConnected = false;
+  let currentUser = null;
+
   const CHOSUNG = ['ㄱ','ㄲ','ㄴ','ㄷ','ㄸ','ㄹ','ㅁ','ㅂ','ㅃ','ㅅ','ㅆ','ㅇ','ㅈ','ㅉ','ㅊ','ㅋ','ㅌ','ㅍ','ㅎ'];
   const CHOSUNG_MAP = { 'ㄲ':'ㄱ', 'ㄸ':'ㄷ', 'ㅃ':'ㅂ', 'ㅆ':'ㅅ', 'ㅉ':'ㅈ' };
 
@@ -1319,16 +1150,11 @@
       const raw = CHOSUNG[idx] || '#';
       return CHOSUNG_MAP[raw] || raw;
     }
-    if (/[a-zA-Z]/.test(ch)) {
-      return ch.toUpperCase();
-    }
-    if (/[0-9]/.test(ch)) {
-      return '0-9';
-    }
+    if (/[a-zA-Z]/.test(ch)) return ch.toUpperCase();
+    if (/[0-9]/.test(ch)) return '0-9';
     return '#';
   }
 
-  // KaTeX Safe Renderer
   function escapeHtml(str) {
     return String(str || '')
       .replace(/&/g, '&amp;')
@@ -1340,12 +1166,9 @@
   function renderLatexInText(rawText) {
     if (!rawText) return '';
     const text = String(rawText);
-
     if (typeof window.katex === 'undefined') {
       return escapeHtml(text).replace(/\n/g, '<br>');
     }
-
-    // Split by display math $$...$$ first
     const blockParts = text.split(/(\$\$[\s\S]+?\$\$)/g);
     return blockParts.map(part => {
       if (part.startsWith('$$') && part.endsWith('$$') && part.length > 4) {
@@ -1356,7 +1179,6 @@
           return `<code>${escapeHtml(part)}</code>`;
         }
       }
-      // Split by inline math $...$
       const inlineParts = part.split(/(\$[^$\n]+?\$)/g);
       return inlineParts.map(sub => {
         if (sub.startsWith('$') && sub.endsWith('$') && sub.length > 2) {
@@ -1377,13 +1199,84 @@
     el.textContent = msg;
     el.classList.add('show');
     clearTimeout(el._timer);
-    el._timer = setTimeout(() => el.classList.remove('show'), 2600);
+    el._timer = setTimeout(() => el.classList.remove('show'), 2800);
   }
 
-  // Storage
-  function loadTerms() {
+  // Update Admin / Connection UI
+  function updateAuthAndSyncUI() {
+    const syncBadge = document.getElementById('syncBadge');
+    const setupBanner = document.getElementById('setupBanner');
+    const authBtn = document.getElementById('authActionBtn');
+    const newBtn = document.getElementById('openNewModalBtn');
+    const seedBtn = document.getElementById('seedFirebaseBtn');
+
+    if (isFirebaseConnected) {
+      syncBadge.textContent = '☁️ Firebase 실시간 연동';
+      syncBadge.className = 'sync-pill connected';
+      setupBanner.style.display = 'none';
+
+      if (currentUser) {
+        document.body.classList.add('admin-mode');
+        authBtn.textContent = `🔓 로그아웃 (${currentUser.email.split('@')[0]})`;
+        newBtn.style.display = 'inline-flex';
+        seedBtn.style.display = 'block';
+      } else {
+        document.body.classList.remove('admin-mode');
+        authBtn.textContent = '🔒 관리자 로그인';
+        newBtn.style.display = 'none';
+        seedBtn.style.display = 'none';
+      }
+    } else {
+      syncBadge.textContent = '로컬 모드';
+      syncBadge.className = 'sync-pill local';
+      setupBanner.style.display = 'flex';
+      // 로컬 모드에서는 자유롭게 편집 가능하도록 허용
+      document.body.classList.add('admin-mode');
+      authBtn.textContent = '🔒 관리자 로그인 (연결 필요)';
+      newBtn.style.display = 'inline-flex';
+      seedBtn.style.display = 'none';
+    }
+    renderDetail();
+  }
+
+  // Parse user-pasted Firebase Config (supports both JS object literal & JSON)
+  function parseFirebaseConfigInput(raw) {
+    const trimmed = raw.trim();
+    if (!trimmed) return null;
     try {
-      const saved = localStorage.getItem(STORAGE_KEY);
+      return JSON.parse(trimmed);
+    } catch (e) {
+      // Extract key-value pairs from JS object literal
+      const obj = {};
+      const keys = ['apiKey', 'authDomain', 'projectId', 'storageBucket', 'messagingSenderId', 'appId', 'measurementId'];
+      keys.forEach(k => {
+        const regex = new RegExp(k + '\\s*:\\s*["\']([^"\']+)["\']');
+        const m = trimmed.match(regex);
+        if (m) obj[k] = m[1];
+      });
+      if (obj.apiKey && obj.projectId) return obj;
+      return null;
+    }
+  }
+
+  function getActiveFirebaseConfig() {
+    if (HARDCODED_FIREBASE_CONFIG.apiKey && HARDCODED_FIREBASE_CONFIG.projectId) {
+      return HARDCODED_FIREBASE_CONFIG;
+    }
+    try {
+      const saved = localStorage.getItem(CONFIG_STORAGE_KEY);
+      if (saved) {
+        const parsed = JSON.parse(saved);
+        if (parsed && parsed.apiKey && parsed.projectId) return parsed;
+      }
+    } catch (e) {}
+    return null;
+  }
+
+  // Local fallback storage
+  function loadLocalTerms() {
+    try {
+      const saved = localStorage.getItem(LOCAL_STORAGE_KEY);
       if (saved) {
         const parsed = JSON.parse(saved);
         if (Array.isArray(parsed) && parsed.length > 0) {
@@ -1393,14 +1286,88 @@
       }
     } catch (e) {}
     terms = JSON.parse(JSON.stringify(DEFAULT_TERMS));
-    saveTerms();
+    saveLocalTerms();
   }
 
-  function saveTerms() {
+  function saveLocalTerms() {
     try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(terms));
-    } catch (e) {
-      showToast('저장 공간이 부족합니다. 이미지 크기를 줄여주세요.');
+      localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(terms));
+    } catch (e) {}
+  }
+
+  // Initialize Firebase Connection
+  async function connectFirebase(config) {
+    try {
+      if (unsubscribeSnapshot) {
+        unsubscribeSnapshot();
+        unsubscribeSnapshot = null;
+      }
+      if (getApps().length > 0) {
+        await Promise.all(getApps().map(app => deleteApp(app)));
+      }
+
+      fbApp = initializeApp(config);
+      fbDb = getFirestore(fbApp);
+      fbAuth = getAuth(fbApp);
+      try {
+        fbStorage = getStorage(fbApp);
+      } catch (e) {
+        fbStorage = null;
+      }
+
+      isFirebaseConnected = true;
+
+      onAuthStateChanged(fbAuth, (user) => {
+        currentUser = user;
+        updateAuthAndSyncUI();
+      });
+
+      // Real-time Firestore listener
+      const colRef = collection(fbDb, COLLECTION_NAME);
+      unsubscribeSnapshot = onSnapshot(colRef, (snapshot) => {
+        const remoteList = [];
+        snapshot.forEach(docSnap => {
+          remoteList.push({ id: docSnap.id, ...docSnap.data() });
+        });
+        terms = remoteList;
+        renderList();
+        renderDetail();
+      }, (error) => {
+        console.error('Firestore 구독 오류:', error);
+        showToast('Firestore 읽기 권한 오류: 보안 규칙(allow read: if true)을 확인하세요.');
+      });
+
+      updateAuthAndSyncUI();
+      showToast('Firebase 프로젝트에 성공적으로 연결되었습니다.');
+    } catch (err) {
+      console.error(err);
+      isFirebaseConnected = false;
+      loadLocalTerms();
+      updateAuthAndSyncUI();
+      renderList();
+      renderDetail();
+      showToast('Firebase 연결에 실패했습니다. 설정값을 확인해 주세요.');
+    }
+  }
+
+  // Seed default 28 terms to Firestore
+  async function seedDefaultTermsToFirebase() {
+    if (!isFirebaseConnected || !currentUser) {
+      showToast('관리자 로그인 후 일괄 업로드할 수 있습니다.');
+      return;
+    }
+    if (!confirm('기본 중·고등 수학 용어 28종을 Firebase Firestore에 일괄 등록할까요?')) return;
+    try {
+      const batch = writeBatch(fbDb);
+      DEFAULT_TERMS.forEach(item => {
+        const ref = doc(fbDb, COLLECTION_NAME, item.id);
+        batch.set(ref, { ...item, updatedAt: serverTimestamp() }, { merge: true });
+      });
+      await batch.commit();
+      showToast('기본 중·고등 수학 용어 28종이 클라우드에 업로드되었습니다!');
+    } catch (err) {
+      console.error(err);
+      showToast('일괄 업로드 실패: Firestore 쓰기 보안 규칙을 확인하세요.');
     }
   }
 
@@ -1428,7 +1395,6 @@
     });
   }
 
-  // Filter & Sort
   function getFilteredTerms() {
     const q = searchQuery.trim().toLowerCase();
     return terms
@@ -1438,22 +1404,16 @@
         if (activeIndex !== 'ALL' && getGroupKey(t.name) !== activeIndex) return false;
         if (q) {
           const hay = [
-            t.name,
-            t.en,
-            t.category,
-            t.definition,
-            t.formula,
-            t.example,
+            t.name, t.en, t.category, t.definition, t.formula, t.example,
             (t.tags || []).join(' ')
           ].join(' ').toLowerCase();
           if (!hay.includes(q)) return false;
         }
         return true;
       })
-      .sort((a, b) => a.name.localeCompare(b.name, 'ko', { sensitivity: 'base' }));
+      .sort((a, b) => (a.name || '').localeCompare(b.name || '', 'ko', { sensitivity: 'base' }));
   }
 
-  // Render Left List
   function renderList() {
     const listEl = document.getElementById('termList');
     const countBadge = document.getElementById('termCountBadge');
@@ -1461,7 +1421,11 @@
     countBadge.textContent = `${filtered.length}개`;
 
     if (filtered.length === 0) {
-      listEl.innerHTML = `<div class="empty-state" style="padding:36px 12px;">조건에 맞는 용어가 없습니다.</div>`;
+      if (isFirebaseConnected && terms.length === 0) {
+        listEl.innerHTML = `<div class="empty-state" style="padding:36px 14px;">Firebase DB가 비어 있습니다.<br>관리자 로그인 후 <strong>[설정 및 관리 → 기본 용어 일괄 업로드]</strong>를 눌러보세요.</div>`;
+      } else {
+        listEl.innerHTML = `<div class="empty-state" style="padding:36px 12px;">조건에 맞는 용어가 없습니다.</div>`;
+      }
       return;
     }
 
@@ -1525,15 +1489,15 @@
     });
   }
 
-  // Render Right Detail
   function renderDetail() {
     const panel = document.getElementById('detailPanel');
     const term = terms.find(t => t.id === selectedId);
     if (!term) {
-      panel.innerHTML = `<div class="empty-state">왼쪽 목록에서 용어를 선택하거나 새 용어를 등록해 주세요.</div>`;
+      panel.innerHTML = `<div class="empty-state">왼쪽 목록에서 용어를 선택해 주세요.</div>`;
       return;
     }
 
+    const canEdit = !isFirebaseConnected || Boolean(currentUser);
     const levelClass = term.level === '중등' ? 'badge-mid' : (term.level === '고등' ? 'badge-high' : 'badge-adv');
 
     let figureHtml = '';
@@ -1590,10 +1554,11 @@
           <h2>${escapeHtml(term.name)}</h2>
           ${term.en ? `<div class="detail-en">${escapeHtml(term.en)}</div>` : ''}
         </div>
+        ${canEdit ? `
         <div class="detail-actions">
           <button type="button" class="btn-secondary" id="detailEditBtn">✏️ 편집하기</button>
           <button type="button" class="btn-danger" id="detailDeleteBtn">🗑️ 삭제</button>
-        </div>
+        </div>` : ''}
       </div>
 
       <div class="detail-section">
@@ -1607,19 +1572,16 @@
       ${tagsHtml}
     `;
 
-    document.getElementById('detailEditBtn').addEventListener('click', () => openEditModal(term.id));
-    document.getElementById('detailDeleteBtn').addEventListener('click', () => deleteTerm(term.id));
-
-    const copyBtn = document.getElementById('copyLatexBtn');
-    if (copyBtn) {
-      copyBtn.addEventListener('click', () => {
-        navigator.clipboard?.writeText(term.formula).then(() => {
-          showToast('LaTeX 수식 원문이 클립보드에 복사되었습니다.');
-        }).catch(() => {
-          showToast('복사에 실패했습니다.');
-        });
-      });
+    if (canEdit) {
+      document.getElementById('detailEditBtn')?.addEventListener('click', () => openEditModal(term.id));
+      document.getElementById('detailDeleteBtn')?.addEventListener('click', () => deleteTerm(term.id));
     }
+
+    document.getElementById('copyLatexBtn')?.addEventListener('click', () => {
+      navigator.clipboard?.writeText(term.formula).then(() => {
+        showToast('LaTeX 수식 원문이 클립보드에 복사되었습니다.');
+      });
+    });
 
     panel.querySelectorAll('.tag-chip').forEach(chip => {
       chip.addEventListener('click', () => {
@@ -1681,6 +1643,7 @@
     document.getElementById('termTags').value = '';
     document.getElementById('imageFileInput').value = '';
     pendingImageBase64 = '';
+    pendingImageFile = null;
     lastFocusedTextarea = document.getElementById('termDefinition');
     updateLivePreview();
     document.getElementById('termModal').classList.add('open');
@@ -1699,6 +1662,7 @@
     document.getElementById('termFormula').value = term.formula || '';
     document.getElementById('termExample').value = term.example || '';
     document.getElementById('imageFileInput').value = '';
+    pendingImageFile = null;
 
     if (term.image && (term.image.startsWith('data:') || term.image.trim().startsWith('<svg'))) {
       pendingImageBase64 = term.image;
@@ -1718,7 +1682,7 @@
     document.getElementById('termModal').classList.remove('open');
   }
 
-  function saveTermFromModal() {
+  async function saveTermFromModal() {
     const id = document.getElementById('editTermId').value;
     const name = document.getElementById('termName').value.trim();
     const definition = document.getElementById('termDefinition').value.trim();
@@ -1728,56 +1692,103 @@
       return;
     }
 
-    const imgUrl = document.getElementById('termImageUrl').value.trim();
-    const finalImage = pendingImageBase64 || imgUrl;
+    const saveBtn = document.getElementById('saveTermBtn');
+    saveBtn.disabled = true;
+    saveBtn.textContent = '저장 중...';
 
-    const payload = {
-      id: id || ('custom_' + Date.now()),
-      name,
-      en: document.getElementById('termEn').value.trim(),
-      level: document.getElementById('termLevel').value,
-      category: document.getElementById('termCategory').value,
-      definition,
-      formula: document.getElementById('termFormula').value.trim(),
-      example: document.getElementById('termExample').value.trim(),
-      image: finalImage,
-      caption: document.getElementById('termImageCaption').value.trim(),
-      tags: document.getElementById('termTags').value.split(',').map(s => s.trim()).filter(Boolean)
-    };
+    try {
+      let finalImage = pendingImageBase64 || document.getElementById('termImageUrl').value.trim();
 
-    if (id) {
-      const idx = terms.findIndex(t => t.id === id);
-      if (idx !== -1) terms[idx] = payload;
-      showToast('용어가 수정되었습니다.');
-    } else {
-      terms.push(payload);
-      showToast('새 용어가 사전에 등록되었습니다.');
+      // If connected to Firebase Storage and a new file was selected, upload to Storage
+      if (isFirebaseConnected && fbStorage && pendingImageFile) {
+        try {
+          const path = `math_figures/${Date.now()}_${pendingImageFile.name}`;
+          const sRef = storageRef(fbStorage, path);
+          await uploadBytes(sRef, pendingImageFile);
+          finalImage = await getDownloadURL(sRef);
+        } catch (storageErr) {
+          console.warn('Storage 업로드 실패, 압축 Base64로 대체 저장합니다:', storageErr);
+        }
+      }
+
+      const termId = id || ('term_' + Date.now());
+      const payload = {
+        id: termId,
+        name,
+        en: document.getElementById('termEn').value.trim(),
+        level: document.getElementById('termLevel').value,
+        category: document.getElementById('termCategory').value,
+        definition,
+        formula: document.getElementById('termFormula').value.trim(),
+        example: document.getElementById('termExample').value.trim(),
+        image: finalImage,
+        caption: document.getElementById('termImageCaption').value.trim(),
+        tags: document.getElementById('termTags').value.split(',').map(s => s.trim()).filter(Boolean)
+      };
+
+      if (isFirebaseConnected) {
+        if (!currentUser) {
+          alert('관리자 로그인이 필요합니다.');
+          return;
+        }
+        await setDoc(doc(fbDb, COLLECTION_NAME, termId), {
+          ...payload,
+          updatedAt: serverTimestamp()
+        });
+        selectedId = termId;
+        showToast('Firebase 클라우드에 저장되었습니다.');
+      } else {
+        if (id) {
+          const idx = terms.findIndex(t => t.id === id);
+          if (idx !== -1) terms[idx] = payload;
+        } else {
+          terms.push(payload);
+        }
+        selectedId = termId;
+        saveLocalTerms();
+        renderList();
+        renderDetail();
+        showToast('로컬 브라우저에 저장되었습니다.');
+      }
+      closeModal();
+    } catch (err) {
+      console.error(err);
+      alert('저장 중 오류가 발생했습니다: ' + err.message);
+    } finally {
+      saveBtn.disabled = false;
+      saveBtn.textContent = '클라우드에 저장하기';
     }
-
-    selectedId = payload.id;
-    saveTerms();
-    closeModal();
-    renderList();
-    renderDetail();
   }
 
-  function deleteTerm(id) {
+  async function deleteTerm(id) {
     const term = terms.find(t => t.id === id);
     if (!term) return;
     if (!confirm(`'${term.name}' 용어를 삭제하시겠습니까?`)) return;
-    terms = terms.filter(t => t.id !== id);
-    if (selectedId === id) {
-      selectedId = terms.length > 0 ? terms[0].id : null;
+
+    try {
+      if (isFirebaseConnected) {
+        if (!currentUser) {
+          alert('관리자 로그인이 필요합니다.');
+          return;
+        }
+        await deleteDoc(doc(fbDb, COLLECTION_NAME, id));
+        showToast('클라우드에서 용어가 삭제되었습니다.');
+      } else {
+        terms = terms.filter(t => t.id !== id);
+        if (selectedId === id) selectedId = terms[0]?.id || null;
+        saveLocalTerms();
+        renderList();
+        renderDetail();
+        showToast('용어가 삭제되었습니다.');
+      }
+    } catch (err) {
+      alert('삭제 실패: ' + err.message);
     }
-    saveTerms();
-    renderList();
-    renderDetail();
-    showToast('용어가 삭제되었습니다.');
   }
 
-  // Image Resize & Upload
   function handleImageUpload(file) {
     if (!file) return;
+    pendingImageFile = file;
     const reader = new FileReader();
     reader.onload = function(ev) {
       const img = new Image();
@@ -1794,17 +1805,17 @@
         canvas.height = h;
         const ctx = canvas.getContext('2d');
         ctx.drawImage(img, 0, 0, w, h);
-        pendingImageBase64 = canvas.toDataURL('image/png', 0.88);
+        pendingImageBase64 = canvas.toDataURL('image/png', 0.85);
         document.getElementById('termImageUrl').value = '';
         updateLivePreview();
-        showToast('이미지가 첨부되었습니다.');
+        showToast('그림이 준비되었습니다.');
       };
       img.src = ev.target.result;
     };
     reader.readAsDataURL(file);
   }
 
-  // Event Bindings
+  // Init UI Events
   function initEvents() {
     const searchInput = document.getElementById('searchInput');
     const clearSearchBtn = document.getElementById('clearSearchBtn');
@@ -1873,12 +1884,13 @@
 
     document.getElementById('clearImageBtn').addEventListener('click', () => {
       pendingImageBase64 = '';
+      pendingImageFile = null;
       document.getElementById('termImageUrl').value = '';
       document.getElementById('imageFileInput').value = '';
       updateLivePreview();
     });
 
-    // Data Dropdown
+    // Dropdown
     const dataMenuBtn = document.getElementById('dataMenuBtn');
     const dataDropdown = document.getElementById('dataDropdown');
     dataMenuBtn.addEventListener('click', (e) => {
@@ -1887,6 +1899,81 @@
     });
     document.addEventListener('click', () => dataDropdown.classList.remove('open'));
 
+    // Firebase Config Modal
+    const openCfg = () => {
+      const existing = getActiveFirebaseConfig();
+      if (existing) {
+        document.getElementById('firebaseConfigInput').value = JSON.stringify(existing, null, 2);
+      }
+      document.getElementById('configModal').classList.add('open');
+    };
+    document.getElementById('bannerConfigBtn').addEventListener('click', openCfg);
+    document.getElementById('openConfigModalBtn').addEventListener('click', openCfg);
+    document.getElementById('closeConfigBtn').addEventListener('click', () => document.getElementById('configModal').classList.remove('open'));
+    document.getElementById('cancelConfigBtn').addEventListener('click', () => document.getElementById('configModal').classList.remove('open'));
+
+    document.getElementById('saveConfigBtn').addEventListener('click', async () => {
+      const raw = document.getElementById('firebaseConfigInput').value;
+      const parsed = parseFirebaseConfigInput(raw);
+      if (!parsed || !parsed.apiKey || !parsed.projectId) {
+        alert('올바른 firebaseConfig 객체 형식이 아닙니다. apiKey와 projectId가 포함되어 있는지 확인해 주세요.');
+        return;
+      }
+      localStorage.setItem(CONFIG_STORAGE_KEY, JSON.stringify(parsed));
+      document.getElementById('configModal').classList.remove('open');
+      await connectFirebase(parsed);
+    });
+
+    document.getElementById('disconnectFirebaseBtn').addEventListener('click', async () => {
+      if (!confirm('Firebase 연결을 해제하고 로컬 모드로 전환할까요?')) return;
+      localStorage.removeItem(CONFIG_STORAGE_KEY);
+      if (unsubscribeSnapshot) unsubscribeSnapshot();
+      isFirebaseConnected = false;
+      currentUser = null;
+      loadLocalTerms();
+      updateAuthAndSyncUI();
+      renderList();
+      renderDetail();
+      document.getElementById('configModal').classList.remove('open');
+      showToast('로컬 모드로 전환되었습니다.');
+    });
+
+    // Admin Auth Modal
+    document.getElementById('authActionBtn').addEventListener('click', async () => {
+      if (!isFirebaseConnected) {
+        openCfg();
+        return;
+      }
+      if (currentUser) {
+        if (confirm('관리자 로그아웃 하시겠습니까?')) {
+          await signOut(fbAuth);
+          showToast('로그아웃되었습니다.');
+        }
+      } else {
+        document.getElementById('loginModal').classList.add('open');
+      }
+    });
+
+    document.getElementById('closeLoginBtn').addEventListener('click', () => document.getElementById('loginModal').classList.remove('open'));
+    document.getElementById('cancelLoginBtn').addEventListener('click', () => document.getElementById('loginModal').classList.remove('open'));
+
+    document.getElementById('submitLoginBtn').addEventListener('click', async () => {
+      const email = document.getElementById('adminEmail').value.trim();
+      const pw = document.getElementById('adminPassword').value;
+      if (!email || !pw) return;
+      try {
+        await signInWithEmailAndPassword(fbAuth, email, pw);
+        document.getElementById('loginModal').classList.remove('open');
+        document.getElementById('adminPassword').value = '';
+        showToast('관리자로 로그인되었습니다.');
+      } catch (err) {
+        alert('로그인 실패: 이메일 또는 비밀번호를 확인하세요.\n(' + err.code + ')');
+      }
+    });
+
+    document.getElementById('seedFirebaseBtn').addEventListener('click', seedDefaultTermsToFirebase);
+
+    // JSON Export / Import
     document.getElementById('exportJsonBtn').addEventListener('click', () => {
       const blob = new Blob([JSON.stringify(terms, null, 2)], { type: 'application/json' });
       const url = URL.createObjectURL(blob);
@@ -1906,22 +1993,29 @@
       const file = e.target.files[0];
       if (!file) return;
       const reader = new FileReader();
-      reader.onload = function(ev) {
+      reader.onload = async function(ev) {
         try {
           const imported = JSON.parse(ev.target.result);
           if (!Array.isArray(imported)) throw new Error();
-          const merge = confirm('기존 용어 목록에 병합(확인)할까요, 아니면 전체 덮어쓰기(취소)할까요?');
-          if (merge) {
-            const map = new Map(terms.map(t => [t.id, t]));
-            imported.forEach(item => map.set(item.id || ('imp_' + Math.random()), item));
-            terms = Array.from(map.values());
+          if (isFirebaseConnected) {
+            if (!currentUser) {
+              alert('클라우드 DB에 불러오려면 먼저 관리자 로그인을 해주세요.');
+              return;
+            }
+            const batch = writeBatch(fbDb);
+            imported.forEach(item => {
+              const id = item.id || ('imp_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6));
+              batch.set(doc(fbDb, COLLECTION_NAME, id), { ...item, id, updatedAt: serverTimestamp() }, { merge: true });
+            });
+            await batch.commit();
+            showToast(`${imported.length}개의 용어가 Firebase DB에 일괄 반영되었습니다.`);
           } else {
             terms = imported;
+            saveLocalTerms();
+            renderList();
+            renderDetail();
+            showToast(`${imported.length}개의 용어를 불러왔습니다.`);
           }
-          saveTerms();
-          renderList();
-          renderDetail();
-          showToast(`${imported.length}개의 용어를 불러왔습니다.`);
         } catch (err) {
           alert('올바른 JSON 수학 사전 파일이 아닙니다.');
         }
@@ -1929,24 +2023,21 @@
       reader.readAsText(file);
       e.target.value = '';
     });
-
-    document.getElementById('resetDefaultBtn').addEventListener('click', () => {
-      if (!confirm('모든 수정 내역을 지우고 기본 중·고등 수학 용어(28종)로 초기화할까요?')) return;
-      terms = JSON.parse(JSON.stringify(DEFAULT_TERMS));
-      selectedId = terms[0].id;
-      saveTerms();
-      renderList();
-      renderDetail();
-      showToast('기본 중·고등 수학 용어로 초기화되었습니다.');
-    });
   }
 
-  // Boot & ensure KaTeX re-renders once loaded
-  loadTerms();
+  // Boot
   buildIndexStrip();
   initEvents();
-  renderList();
-  renderDetail();
+
+  const savedConfig = getActiveFirebaseConfig();
+  if (savedConfig) {
+    connectFirebase(savedConfig);
+  } else {
+    loadLocalTerms();
+    updateAuthAndSyncUI();
+    renderList();
+    renderDetail();
+  }
 
   let katexCheckCount = 0;
   const katexPoller = setInterval(() => {
@@ -1959,7 +2050,6 @@
       clearInterval(katexPoller);
     }
   }, 150);
-})();
 </script>
 </body>
 </html>
