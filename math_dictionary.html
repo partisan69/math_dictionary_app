@@ -1,0 +1,1965 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>온라인 수학 사전 (Math Dictionary)</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-alt: #f1f5f9;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --text-muted: #64748b;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --primary-soft: #eff6ff;
+      --accent: #0d9488;
+      --danger: #dc2626;
+      --danger-soft: #fef2f2;
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.08);
+      --radius: 12px;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Noto Sans KR", "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    /* Header */
+    header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      box-shadow: var(--shadow-sm);
+    }
+    .header-inner {
+      max-width: 1360px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .brand-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #2563eb, #0d9488);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 20px;
+      font-family: "Times New Roman", serif;
+    }
+    .brand h1 {
+      margin: 0;
+      font-size: 1.2rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+    .brand span {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      display: block;
+    }
+
+    .search-box {
+      flex: 1 1 320px;
+      max-width: 480px;
+      position: relative;
+    }
+    .search-box input {
+      width: 100%;
+      padding: 10px 38px 10px 38px;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      background: var(--surface-alt);
+      font-size: 0.92rem;
+      color: var(--text);
+      outline: none;
+      transition: all 0.15s ease;
+    }
+    .search-box input:focus {
+      background: #fff;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+    }
+    .search-box .search-icon {
+      position: absolute;
+      left: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-muted);
+      pointer-events: none;
+    }
+    .search-box .clear-btn {
+      position: absolute;
+      right: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      cursor: pointer;
+      font-size: 1rem;
+      display: none;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      position: relative;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      transition: all 0.15s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+      border: 1px solid var(--primary);
+      padding: 9px 15px;
+    }
+    .btn-primary:hover { background: var(--primary-hover); }
+
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 9px 13px;
+    }
+    .btn-secondary:hover { background: var(--surface-alt); }
+
+    .btn-danger {
+      background: var(--danger-soft);
+      color: var(--danger);
+      border: 1px solid #fecaca;
+      padding: 8px 12px;
+    }
+    .btn-danger:hover { background: #fee2e2; }
+
+    .btn-sm {
+      padding: 5px 10px;
+      font-size: 0.8rem;
+    }
+
+    /* Dropdown */
+    .dropdown-menu {
+      position: absolute;
+      right: 0;
+      top: calc(100% + 6px);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      box-shadow: var(--shadow-md);
+      min-width: 210px;
+      padding: 6px;
+      display: none;
+      z-index: 50;
+    }
+    .dropdown-menu.open { display: block; }
+    .dropdown-item {
+      width: 100%;
+      text-align: left;
+      background: transparent;
+      border: none;
+      padding: 9px 12px;
+      border-radius: 6px;
+      color: var(--text);
+      font-weight: 500;
+      font-size: 0.86rem;
+    }
+    .dropdown-item:hover { background: var(--surface-alt); }
+    .dropdown-item.danger { color: var(--danger); }
+
+    /* Index & Filter Bar */
+    .filter-bar {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+    }
+    .filter-inner {
+      max-width: 1360px;
+      margin: 0 auto;
+      padding: 10px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .index-strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 4px;
+    }
+    .index-btn {
+      padding: 4px 8px;
+      font-size: 0.78rem;
+      border-radius: 6px;
+      border: 1px solid transparent;
+      background: var(--surface-alt);
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+    .index-btn:hover {
+      border-color: var(--border);
+      color: var(--text);
+    }
+    .index-btn.active {
+      background: var(--primary);
+      color: #fff;
+    }
+    .index-divider {
+      width: 1px;
+      height: 16px;
+      background: var(--border);
+      margin: 0 4px;
+    }
+
+    .sub-filters {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .level-tabs {
+      display: flex;
+      gap: 6px;
+    }
+    .level-tab {
+      padding: 5px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-muted);
+      font-size: 0.82rem;
+    }
+    .level-tab.active {
+      background: var(--primary-soft);
+      color: var(--primary);
+      border-color: #bfdbfe;
+    }
+    .category-select {
+      padding: 6px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      font-size: 0.84rem;
+      color: var(--text);
+    }
+
+    /* Main Layout */
+    .main-container {
+      max-width: 1360px;
+      margin: 0 auto;
+      padding: 18px 20px 40px;
+      display: grid;
+      grid-template-columns: 380px 1fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    /* Left Term List */
+    .list-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-sm);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      max-height: calc(100vh - 185px);
+      position: sticky;
+      top: 160px;
+    }
+    .list-header {
+      padding: 12px 16px;
+      background: var(--surface-alt);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+    .term-list {
+      overflow-y: auto;
+      padding: 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .group-header {
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--primary);
+      padding: 6px 10px 2px;
+      letter-spacing: 0.04em;
+    }
+    .term-card {
+      padding: 11px 13px;
+      border-radius: 9px;
+      border: 1px solid transparent;
+      background: var(--surface);
+      cursor: pointer;
+      transition: all 0.12s ease;
+      position: relative;
+    }
+    .term-card:hover {
+      background: var(--surface-alt);
+      border-color: var(--border);
+    }
+    .term-card.selected {
+      background: var(--primary-soft);
+      border-color: #93c5fd;
+    }
+    .term-card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+    }
+    .term-title {
+      font-weight: 700;
+      font-size: 0.96rem;
+      color: var(--text);
+    }
+    .term-en {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-top: 1px;
+    }
+    .term-badges {
+      display: flex;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+    .badge {
+      font-size: 0.7rem;
+      padding: 2px 7px;
+      border-radius: 999px;
+      font-weight: 600;
+    }
+    .badge-mid { background: #dcfce7; color: #166534; }
+    .badge-high { background: #e0e7ff; color: #3730a3; }
+    .badge-adv { background: #fef3c7; color: #92400e; }
+    .badge-cat { background: var(--surface-alt); color: var(--text-muted); border: 1px solid var(--border); }
+
+    .term-snippet {
+      margin-top: 6px;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .card-quick-actions {
+      position: absolute;
+      right: 10px;
+      bottom: 8px;
+      display: none;
+      gap: 4px;
+      background: rgba(255, 255, 255, 0.92);
+      padding: 2px 4px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+    }
+    .term-card:hover .card-quick-actions { display: flex; }
+
+    /* Right Detail View */
+    .detail-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-sm);
+      padding: 28px 32px;
+      min-height: 540px;
+    }
+    .detail-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--border);
+    }
+    .detail-title-group h2 {
+      margin: 6px 0 4px;
+      font-size: 1.75rem;
+      letter-spacing: -0.02em;
+    }
+    .detail-en {
+      font-size: 1rem;
+      color: var(--text-muted);
+      font-style: italic;
+    }
+    .detail-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .detail-section {
+      margin-top: 24px;
+    }
+    .detail-section h3 {
+      font-size: 0.92rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+      margin: 0 0 10px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .definition-box {
+      font-size: 1.04rem;
+      line-height: 1.8;
+      color: var(--text);
+      background: #fcfdff;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 18px 20px;
+    }
+    .formula-box {
+      background: var(--primary-soft);
+      border: 1px solid #bfdbfe;
+      border-left: 4px solid var(--primary);
+      border-radius: 10px;
+      padding: 16px 20px;
+      font-size: 1.08rem;
+      overflow-x: auto;
+    }
+    .example-box {
+      background: var(--surface-alt);
+      border-radius: 10px;
+      padding: 16px 20px;
+      font-size: 0.98rem;
+      line-height: 1.75;
+    }
+    .figure-box {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px;
+      text-align: center;
+      background: #fff;
+    }
+    .figure-box img, .figure-box svg {
+      max-width: 100%;
+      max-height: 320px;
+      border-radius: 6px;
+    }
+    .figure-caption {
+      margin-top: 10px;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+    .tag-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 22px;
+      padding-top: 16px;
+      border-top: 1px dashed var(--border);
+    }
+    .tag-chip {
+      background: var(--surface-alt);
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      cursor: pointer;
+    }
+    .tag-chip:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 100;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: var(--surface);
+      width: 100%;
+      max-width: 960px;
+      max-height: 92vh;
+      border-radius: 14px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    .modal-header {
+      padding: 16px 22px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .modal-header h3 { margin: 0; font-size: 1.15rem; }
+    .modal-body {
+      padding: 20px 22px;
+      overflow-y: auto;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 20px;
+    }
+    .form-group { margin-bottom: 14px; }
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    label {
+      display: block;
+      font-size: 0.84rem;
+      font-weight: 600;
+      margin-bottom: 5px;
+      color: var(--text);
+    }
+    input[type="text"], textarea, select {
+      width: 100%;
+      padding: 9px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 0.92rem;
+      color: var(--text);
+      background: #fff;
+    }
+    input[type="text"]:focus, textarea:focus, select:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+    }
+    textarea { resize: vertical; min-height: 84px; }
+
+    .latex-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      margin-bottom: 6px;
+    }
+    .latex-btn {
+      padding: 4px 8px;
+      font-size: 0.78rem;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      color: var(--text);
+      font-family: monospace;
+    }
+    .latex-btn:hover {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+    }
+
+    .preview-pane {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .preview-label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--primary);
+      text-transform: uppercase;
+    }
+    .preview-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 14px;
+      font-size: 0.92rem;
+      line-height: 1.7;
+      min-height: 220px;
+    }
+
+    .modal-footer {
+      padding: 14px 22px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+      background: var(--surface-alt);
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 60px 20px;
+      color: var(--text-muted);
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: #0f172a;
+      color: #fff;
+      padding: 11px 18px;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      box-shadow: var(--shadow-md);
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+      transition: all 0.2s ease;
+      z-index: 200;
+    }
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .katex-display {
+      margin: 0.6em 0 !important;
+      overflow-x: auto;
+      overflow-y: hidden;
+    }
+
+    @media (max-width: 920px) {
+      .main-container {
+        grid-template-columns: 1fr;
+      }
+      .list-panel {
+        position: static;
+        max-height: 360px;
+      }
+      .modal-body {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="brand">
+      <div class="brand-icon">&Sigma;</div>
+      <div>
+        <h1>온라인 수학 사전</h1>
+        <span>LaTeX 수식 · 도형 그래픽 · 중·고등 핵심 용어집</span>
+      </div>
+    </div>
+
+    <div class="search-box">
+      <span class="search-icon">🔍</span>
+      <input type="text" id="searchInput" placeholder="용어, 영문명, 수식 기호, 태그 검색..." />
+      <button class="clear-btn" id="clearSearchBtn" title="검색어 지우기">✕</button>
+    </div>
+
+    <div class="header-actions">
+      <button class="btn-primary" id="openNewModalBtn">+ 새 용어 등록</button>
+      <div style="position:relative;">
+        <button class="btn-secondary" id="dataMenuBtn">데이터 관리 ▾</button>
+        <div class="dropdown-menu" id="dataDropdown">
+          <button class="dropdown-item" id="exportJsonBtn">📥 JSON 파일로 내보내기</button>
+          <button class="dropdown-item" id="importJsonBtn">📤 JSON 파일 불러오기</button>
+          <input type="file" id="jsonFileInput" accept=".json" style="display:none;" />
+          <hr style="border:none;border-top:1px solid var(--border);margin:4px 0;">
+          <button class="dropdown-item danger" id="resetDefaultBtn">🔄 기본 중·고등 용어 초기화</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="filter-bar">
+  <div class="filter-inner">
+    <div class="index-strip" id="indexStrip"></div>
+    <div class="sub-filters">
+      <div class="level-tabs" id="levelTabs">
+        <button class="level-tab active" data-level="ALL">전체 과정</button>
+        <button class="level-tab" data-level="중등">중등 수학</button>
+        <button class="level-tab" data-level="고등">고등 수학</button>
+        <button class="level-tab" data-level="심화">미적분·확통·기하</button>
+      </div>
+      <div style="display:flex;align-items:center;gap:8px;">
+        <span style="font-size:0.82rem;color:var(--text-muted);">분야:</span>
+        <select class="category-select" id="categoryFilter">
+          <option value="ALL">모든 분야</option>
+          <option value="수와 연산">수와 연산</option>
+          <option value="대수·방정식">대수·방정식</option>
+          <option value="함수·해석">함수·해석</option>
+          <option value="기하·도형">기하·도형</option>
+          <option value="확률과 통계">확률과 통계</option>
+          <option value="집합·명제·수열">집합·명제·수열</option>
+        </select>
+      </div>
+    </div>
+  </div>
+</div>
+
+<main class="main-container">
+  <aside class="list-panel">
+    <div class="list-header">
+      <span>사전식 목록 (가나다 / ABC순)</span>
+      <span id="termCountBadge">0개</span>
+    </div>
+    <div class="term-list" id="termList"></div>
+  </aside>
+
+  <section class="detail-panel" id="detailPanel">
+    <div class="empty-state">용어를 선택하거나 새 용어를 등록해 주세요.</div>
+  </section>
+</main>
+
+<!-- Add/Edit Modal -->
+<div class="modal-backdrop" id="termModal">
+  <div class="modal">
+    <div class="modal-header">
+      <h3 id="modalTitle">새 수학 용어 등록</h3>
+      <button class="btn-secondary btn-sm" id="closeModalBtn">✕ 닫기</button>
+    </div>
+    <div class="modal-body">
+      <div>
+        <input type="hidden" id="editTermId" />
+        <div class="form-row">
+          <div class="form-group">
+            <label for="termName">용어명 (한글/영문) *</label>
+            <input type="text" id="termName" placeholder="예: 피타고라스의 정리" required />
+          </div>
+          <div class="form-group">
+            <label for="termEn">영문 표기</label>
+            <input type="text" id="termEn" placeholder="예: Pythagorean Theorem" />
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="termLevel">교육과정 구분</label>
+            <select id="termLevel">
+              <option value="중등">중등 수학</option>
+              <option value="고등">고등 수학</option>
+              <option value="심화">미적분·확통·기하</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="termCategory">수학 분야</label>
+            <select id="termCategory">
+              <option value="수와 연산">수와 연산</option>
+              <option value="대수·방정식">대수·방정식</option>
+              <option value="함수·해석">함수·해석</option>
+              <option value="기하·도형">기하·도형</option>
+              <option value="확률과 통계">확률과 통계</option>
+              <option value="집합·명제·수열">집합·명제·수열</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>LaTeX 수식 도우미 (클릭 시 활성 입력창에 삽입)</label>
+          <div class="latex-toolbar" id="latexToolbar">
+            <button type="button" class="latex-btn" data-snippet="$ $">$인라인$</button>
+            <button type="button" class="latex-btn" data-snippet="$$ $$">$$블록$$</button>
+            <button type="button" class="latex-btn" data-snippet="\frac{a}{b}">분수</button>
+            <button type="button" class="latex-btn" data-snippet="\sqrt{x}">제곱근</button>
+            <button type="button" class="latex-btn" data-snippet="x^{2}">거듭제곱</button>
+            <button type="button" class="latex-btn" data-snippet="a_{n}">아래첨자</button>
+            <button type="button" class="latex-btn" data-snippet="\sum_{k=1}^{n}">시그마</button>
+            <button type="button" class="latex-btn" data-snippet="\int_{a}^{b} f(x)\,dx">정적분</button>
+            <button type="button" class="latex-btn" data-snippet="\lim_{x \to a}">극한</button>
+            <button type="button" class="latex-btn" data-snippet="\vec{a} \cdot \vec{b}">내적</button>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="termDefinition">정의 및 핵심 설명 * (수식은 $...$ 또는 $$...$$ 로 감싸기)</label>
+          <textarea id="termDefinition" rows="4" placeholder="예: 직각삼각형에서 빗변의 길이 $c$의 제곱은 다른 두 변의 길이 $a, b$의 제곱의 합과 같다."></textarea>
+        </div>
+
+        <div class="form-group">
+          <label for="termFormula">핵심 공식 블록 (LaTeX)</label>
+          <textarea id="termFormula" rows="2" placeholder="예: $$a^2 + b^2 = c^2$$"></textarea>
+        </div>
+
+        <div class="form-group">
+          <label for="termExample">예제 및 성질</label>
+          <textarea id="termExample" rows="3" placeholder="예: $a=3, b=4$일 때 빗변의 길이는 $c = \sqrt{3^2 + 4^2} = 5$이다."></textarea>
+        </div>
+
+        <div class="form-group">
+          <label>그림 첨부 (로컬 이미지 업로드 또는 외부 URL)</label>
+          <div style="display:flex;gap:8px;align-items:center;margin-bottom:6px;">
+            <input type="file" id="imageFileInput" accept="image/*" style="font-size:0.84rem;" />
+            <button type="button" class="btn-secondary btn-sm" id="clearImageBtn">그림 제거</button>
+          </div>
+          <input type="text" id="termImageUrl" placeholder="또는 이미지 URL 직접 입력 (https://...)" />
+          <input type="text" id="termImageCaption" placeholder="그림 설명 (캡션)" style="margin-top:6px;" />
+        </div>
+
+        <div class="form-group">
+          <label for="termTags">관련 태그 (쉼표로 구분)</label>
+          <input type="text" id="termTags" placeholder="예: 직각삼각형, 빗변, 유클리드" />
+        </div>
+      </div>
+
+      <div class="preview-pane">
+        <div class="preview-label">실시간 수식 & 카드 미리보기</div>
+        <div class="preview-card" id="livePreview"></div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button type="button" class="btn-secondary" id="cancelModalBtn">취소</button>
+      <button type="button" class="btn-primary" id="saveTermBtn">저장하기</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+(function() {
+  const STORAGE_KEY = 'math_dictionary_terms_v3';
+
+  // Built-in SVG diagrams
+  const SVG_PYTHAGORAS = `<svg viewBox="0 0 320 200" width="280" height="175" xmlns="http://www.w3.org/2000/svg">
+    <rect width="320" height="200" fill="#f8fafc" rx="8"/>
+    <polygon points="70,155 230,155 70,45" fill="#dbeafe" stroke="#2563eb" stroke-width="2.5"/>
+    <polyline points="70,139 86,139 86,155" fill="none" stroke="#2563eb" stroke-width="2"/>
+    <text x="48" y="105" font-size="15" font-style="italic" fill="#0f172a">a</text>
+    <text x="145" y="175" font-size="15" font-style="italic" fill="#0f172a">b</text>
+    <text x="160" y="92" font-size="15" font-style="italic" fill="#dc2626" font-weight="bold">c</text>
+    <text x="165" y="135" font-size="12" fill="#475569">a² + b² = c²</text>
+  </svg>`;
+
+  const SVG_QUADRATIC = `<svg viewBox="0 0 320 210" width="280" height="184" xmlns="http://www.w3.org/2000/svg">
+    <rect width="320" height="210" fill="#f8fafc" rx="8"/>
+    <line x1="30" y1="150" x2="290" y2="150" stroke="#94a3b8" stroke-width="1.5"/>
+    <line x1="160" y1="20" x2="160" y2="195" stroke="#94a3b8" stroke-width="1.5"/>
+    <path d="M 75 30 Q 160 220 245 30" fill="none" stroke="#2563eb" stroke-width="2.5"/>
+    <line x1="160" y1="25" x2="160" y2="190" stroke="#0d9488" stroke-width="1.5" stroke-dasharray="4,4"/>
+    <circle cx="160" cy="125" r="4.5" fill="#dc2626"/>
+    <text x="168" y="122" font-size="12" fill="#dc2626" font-weight="bold">꼭짓점 (p, q)</text>
+    <text x="275" y="143" font-size="12" fill="#64748b">x</text>
+    <text x="167" y="32" font-size="12" fill="#64748b">y</text>
+  </svg>`;
+
+  const SVG_DERIVATIVE = `<svg viewBox="0 0 320 210" width="280" height="184" xmlns="http://www.w3.org/2000/svg">
+    <rect width="320" height="210" fill="#f8fafc" rx="8"/>
+    <line x1="30" y1="175" x2="290" y2="175" stroke="#94a3b8" stroke-width="1.5"/>
+    <line x1="55" y1="20" x2="55" y2="195" stroke="#94a3b8" stroke-width="1.5"/>
+    <path d="M 65 160 Q 160 150 265 35" fill="none" stroke="#2563eb" stroke-width="2.5"/>
+    <line x1="90" y1="170" x2="250" y2="55" stroke="#dc2626" stroke-width="2"/>
+    <circle cx="170" cy="112" r="4.5" fill="#dc2626"/>
+    <line x1="170" y1="112" x2="170" y2="175" stroke="#64748b" stroke-dasharray="3,3"/>
+    <text x="166" y="190" font-size="12" fill="#0f172a">a</text>
+    <text x="180" y="110" font-size="12" fill="#dc2626" font-weight="bold">접선 기울기 f'(a)</text>
+  </svg>`;
+
+  const SVG_UNIT_CIRCLE = `<svg viewBox="0 0 320 210" width="280" height="184" xmlns="http://www.w3.org/2000/svg">
+    <rect width="320" height="210" fill="#f8fafc" rx="8"/>
+    <line x1="40" y1="105" x2="280" y2="105" stroke="#94a3b8" stroke-width="1.5"/>
+    <line x1="160" y1="15" x2="160" y2="195" stroke="#94a3b8" stroke-width="1.5"/>
+    <circle cx="160" cy="105" r="70" fill="none" stroke="#2563eb" stroke-width="2"/>
+    <line x1="160" y1="105" x2="215" y2="62" stroke="#0d9488" stroke-width="2.2"/>
+    <line x1="215" y1="62" x2="215" y2="105" stroke="#dc2626" stroke-width="1.8" stroke-dasharray="3,3"/>
+    <circle cx="215" cy="62" r="4" fill="#dc2626"/>
+    <text x="222" y="58" font-size="11" fill="#0f172a">P(cosθ, sinθ)</text>
+    <text x="182" y="98" font-size="12" fill="#0d9488">θ</text>
+  </svg>`;
+
+  const SVG_INTEGRAL = `<svg viewBox="0 0 320 210" width="280" height="184" xmlns="http://www.w3.org/2000/svg">
+    <rect width="320" height="210" fill="#f8fafc" rx="8"/>
+    <path d="M 90 165 L 90 95 Q 160 45 230 85 L 230 165 Z" fill="#bfdbfe" opacity="0.75"/>
+    <line x1="30" y1="165" x2="290" y2="165" stroke="#94a3b8" stroke-width="1.5"/>
+    <line x1="55" y1="20" x2="55" y2="190" stroke="#94a3b8" stroke-width="1.5"/>
+    <path d="M 65 115 Q 160 35 265 105" fill="none" stroke="#2563eb" stroke-width="2.5"/>
+    <line x1="90" y1="95" x2="90" y2="165" stroke="#2563eb" stroke-width="1.5"/>
+    <line x1="230" y1="85" x2="230" y2="165" stroke="#2563eb" stroke-width="1.5"/>
+    <text x="86" y="182" font-size="12" fill="#0f172a">a</text>
+    <text x="226" y="182" font-size="12" fill="#0f172a">b</text>
+    <text x="135" y="135" font-size="13" fill="#1e40af" font-weight="bold">넓이 S</text>
+  </svg>`;
+
+  const SVG_INSCRIBED_ANGLE = `<svg viewBox="0 0 320 210" width="280" height="184" xmlns="http://www.w3.org/2000/svg">
+    <rect width="320" height="210" fill="#f8fafc" rx="8"/>
+    <circle cx="160" cy="105" r="72" fill="none" stroke="#2563eb" stroke-width="2"/>
+    <circle cx="160" cy="105" r="3" fill="#0f172a"/>
+    <polyline points="105,152 160,105 215,152" fill="none" stroke="#dc2626" stroke-width="2"/>
+    <polyline points="105,152 160,33 215,152" fill="none" stroke="#0d9488" stroke-width="2"/>
+    <text x="155" y="96" font-size="11" fill="#dc2626" font-weight="bold">2θ</text>
+    <text x="156" y="55" font-size="11" fill="#0d9488" font-weight="bold">θ</text>
+  </svg>`;
+
+  const DEFAULT_TERMS = [
+    {
+      id: 't1',
+      name: '소인수분해',
+      en: 'Prime Factorization',
+      level: '중등',
+      category: '수와 연산',
+      definition: '1보다 큰 자연수를 그 수의 소인수(소수인 인수)들만의 곱으로 나타내는 것이다. 순서를 생각하지 않으면 소인수분해하는 방법은 오직 한 가지뿐이다.',
+      formula: '$$N = p_1^{a_1} \\times p_2^{a_2} \\times \\cdots \\times p_k^{a_k}$$',
+      example: '$72 = 2^3 \\times 3^2$ 이며, 이때 $72$의 약수의 개수는 $(3+1)(2+1) = 12$개이다.',
+      image: '',
+      caption: '',
+      tags: ['소수', '약수', '자연수']
+    },
+    {
+      id: 't2',
+      name: '최대공약수와 최소공배수',
+      en: 'GCD and LCM',
+      level: '중등',
+      category: '수와 연산',
+      definition: '두 개 이상의 자연수의 공통인 약수 중 가장 큰 수를 최대공약수($G$), 공통인 배수 중 가장 작은 수를 최소공배수($L$)라 한다.',
+      formula: '$$A = aG,\\; B = bG \\quad (a, b\\text{는 서로소}) \\implies L = abG,\\quad AB = GL$$',
+      example: '$12 = 2^2 \\times 3$, $18 = 2 \\times 3^2$ 일 때 최대공약수는 $2 \\times 3 = 6$, 최소공배수는 $2^2 \\times 3^2 = 36$이다.',
+      image: '',
+      caption: '',
+      tags: ['공약수', '공배수', '서로소']
+    },
+    {
+      id: 't3',
+      name: '일차함수와 기울기',
+      en: 'Linear Function and Slope',
+      level: '중등',
+      category: '함수·해석',
+      definition: '함수 $y = f(x)$에서 $y$가 $x$에 관한 일차식 $y = ax + b$ ($a \\neq 0$)로 나타내어질 때 이 함수를 일차함수라 한다. $a$는 직선의 기울기, $b$는 $y$절편이다.',
+      formula: '$$a = \\frac{y_2 - y_1}{x_2 - x_1} = \\frac{\\Delta y}{\\Delta x}$$',
+      example: '두 점 $(1, 3), (4, 9)$를 지나는 직선의 기울기는 $\\frac{9-3}{4-1} = 2$이고, 식은 $y = 2x + 1$이다.',
+      image: '',
+      caption: '',
+      tags: ['직선', '기울기', '절편']
+    },
+    {
+      id: 't4',
+      name: '피타고라스의 정리',
+      en: 'Pythagorean Theorem',
+      level: '중등',
+      category: '기하·도형',
+      definition: '직각삼각형에서 직각을 낀 두 변의 길이를 각각 $a, b$라 하고 빗변의 길이를 $c$라 하면, $a^2 + b^2 = c^2$ 이 성립한다.',
+      formula: '$$a^2 + b^2 = c^2$$',
+      example: '세 변의 길이가 $(3, 4, 5)$, $(5, 12, 13)$, $(8, 15, 17)$인 삼각형은 모두 직각삼각형이다.',
+      image: SVG_PYTHAGORAS,
+      caption: '직각삼각형의 세 변 사이의 관계',
+      tags: ['직각삼각형', '빗변', '기하학']
+    },
+    {
+      id: 't5',
+      name: '원주각과 중심각',
+      en: 'Inscribed Angle and Central Angle',
+      level: '중등',
+      category: '기하·도형',
+      definition: '한 원에서 한 호에 대한 원주각의 크기는 그 호에 대한 중심각의 크기의 $\\frac{1}{2}$이다. 특히 반원에 대한 원주각의 크기는 $90^\\circ$이다.',
+      formula: '$$\\angle APB = \\frac{1}{2} \\angle AOB$$',
+      example: '중심각의 크기가 $120^\\circ$인 부채꼴의 호에 대한 원주각의 크기는 $60^\\circ$이다.',
+      image: SVG_INSCRIBED_ANGLE,
+      caption: '동일한 호에 대한 중심각(2θ)과 원주각(θ)',
+      tags: ['원', '원주각', '중심각']
+    },
+    {
+      id: 't6',
+      name: '곱셈 공식과 인수분해',
+      en: 'Polynomial Identities & Factorization',
+      level: '중등',
+      category: '대수·방정식',
+      definition: '다항식의 곱을 전개하여 하나의 다항식으로 나타내는 것을 전개, 반대로 하나의 다항식을 두 개 이상의 인수의 곱으로 나타내는 것을 인수분해라 한다.',
+      formula: '$$(a \\pm b)^2 = a^2 \\pm 2ab + b^2, \\qquad a^2 - b^2 = (a+b)(a-b)$$',
+      example: '곱셈 공식의 변형: $a^2 + b^2 = (a+b)^2 - 2ab = (a-b)^2 + 2ab$',
+      image: '',
+      caption: '',
+      tags: ['다항식', '완전제곱식', '합차공식']
+    },
+    {
+      id: 't7',
+      name: '이차방정식의 근의 공식과 판별식',
+      en: 'Quadratic Formula and Discriminant',
+      level: '중등',
+      category: '대수·방정식',
+      definition: '이차방정식 $ax^2 + bx + c = 0$ ($a \\neq 0$)의 해는 근의 공식으로 구할 수 있으며, 근호 안의 식 $D = b^2 - 4ac$의 부호로 근의 개수를 판별한다.',
+      formula: '$$x = \\frac{-b \\pm \\sqrt{b^2 - 4ac}}{2a}, \\qquad D = b^2 - 4ac$$',
+      example: '$D > 0$이면 서로 다른 두 실근, $D = 0$이면 중근, $D < 0$이면 실근이 없다(서로 다른 두 허근).',
+      image: '',
+      caption: '',
+      tags: ['이차방정식', '판별식', '근의 공식']
+    },
+    {
+      id: 't8',
+      name: '이차함수의 그래프와 꼭짓점',
+      en: 'Quadratic Function Graph & Vertex',
+      level: '중등',
+      category: '함수·해석',
+      definition: '이차함수 $y = a(x-p)^2 + q$ ($a \\neq 0$)의 그래프는 포물선이며, 직선 $x = p$를 축으로 하고 점 $(p, q)$를 꼭짓점으로 한다.',
+      formula: '$$y = ax^2 + bx + c = a\\left(x + \\frac{b}{2a}\\right)^2 - \\frac{b^2 - 4ac}{4a}$$',
+      example: '$a > 0$이면 아래로 볼록하여 $x=p$에서 최솟값 $q$를 갖고, $a < 0$이면 위로 볼록하여 최댓값 $q$를 갖는다.',
+      image: SVG_QUADRATIC,
+      caption: '이차함수 포물선의 축과 꼭짓점',
+      tags: ['포물선', '꼭짓점', '최댓값', '최솟값']
+    },
+    {
+      id: 't9',
+      name: '삼각비',
+      en: 'Trigonometric Ratios',
+      level: '중등',
+      category: '기하·도형',
+      definition: '직각삼각형에서 한 예각 $A$의 크기가 정해지면 세 변의 길이의 비는 삼각형의 크기에 관계없이 일정하며, 이를 사인($\\sin A$), 코사인($\\cos A$), 탄젠트($\\tan A$)라 한다.',
+      formula: '$$\\sin A = \\frac{\\text{높이}}{\\text{빗변}}, \\quad \\cos A = \\frac{\\text{밑변}}{\\text{빗변}}, \\quad \\tan A = \\frac{\\text{높이}}{\\text{밑변}}$$',
+      example: '$\\sin 30^\\circ = \\frac{1}{2}$, $\\cos 60^\\circ = \\frac{1}{2}$, $\\tan 45^\\circ = 1$ 이다.',
+      image: '',
+      caption: '',
+      tags: ['사인', '코사인', '탄젠트', '특수각']
+    },
+    {
+      id: 't10',
+      name: '대푯값과 산포도',
+      en: 'Measures of Central Tendency & Dispersion',
+      level: '중등',
+      category: '확률과 통계',
+      definition: '자료 전체의 중심 경향을 나타내는 값을 대푯값(평균, 중앙값, 최빈값)이라 하고, 변량들이 대푯값 주위에 흩어져 있는 정도를 하나의 수로 나타낸 값을 산포도(분산, 표준편차)라 한다.',
+      formula: '$$\\text{분산 } \\sigma^2 = \\frac{1}{n}\\sum_{i=1}^{n}(x_i - m)^2, \\qquad \\text{표준편차 } \\sigma = \\sqrt{\\sigma^2}$$',
+      example: '편차(변량 $-$ 평균)의 총합은 항상 $0$이다.',
+      image: '',
+      caption: '',
+      tags: ['평균', '분산', '표준편차', '통계']
+    },
+    {
+      id: 't11',
+      name: '나머지정리와 인수정리',
+      en: 'Remainder Theorem and Factor Theorem',
+      level: '고등',
+      category: '대수·방정식',
+      definition: '다항식 $P(x)$를 일차식 $x - \\alpha$로 나누었을 때의 나머지는 $P(\\alpha)$와 같다(나머지정리). 특히 $P(\\alpha) = 0$이면 $P(x)$는 $x - \\alpha$로 나누어떨어진다(인수정리).',
+      formula: '$$P(x) = (x - \\alpha)Q(x) + P(\\alpha)$$',
+      example: '$P(x) = x^3 - 2x + 1$을 $x - 2$로 나눈 나머지는 $P(2) = 8 - 4 + 1 = 5$이다.',
+      image: '',
+      caption: '',
+      tags: ['다항식', '나머지정리', '인수정리']
+    },
+    {
+      id: 't12',
+      name: '복소수와 허수단위',
+      en: 'Complex Numbers and Imaginary Unit',
+      level: '고등',
+      category: '수와 연산',
+      definition: '제곱하여 $-1$이 되는 새로운 수를 허수단위 $i$ ($i^2 = -1$)로 정의하고, 두 실수 $a, b$에 대하여 $a + bi$ 꼴로 나타내어지는 수를 복소수라 한다.',
+      formula: '$$z = a + bi, \\quad \\bar{z} = a - bi \\implies z\\bar{z} = a^2 + b^2$$',
+      example: '$i^1 = i,\\; i^2 = -1,\\; i^3 = -i,\\; i^4 = 1$ 로 주기가 $4$인 순환성을 갖는다.',
+      image: '',
+      caption: '',
+      tags: ['복소수', '허수', '켤레복소수']
+    },
+    {
+      id: 't13',
+      name: '드모르간의 법칙',
+      en: "De Morgan's Laws",
+      level: '고등',
+      category: '집합·명제·수열',
+      definition: '전체집합 $U$의 두 부분집합 $A, B$에 대하여 합집합의 여집합은 각각의 여집합의 교집합과 같고, 교집합의 여집합은 각각의 여집합의 합집합과 같다.',
+      formula: '$$(A \\cup B)^c = A^c \\cap B^c, \\qquad (A \\cap B)^c = A^c \\cup B^c$$',
+      example: '명제에서도 부정 연산에 대해 $\\sim(p \\lor q) \\equiv (\\sim p) \\land (\\sim q)$ 로 동일하게 적용된다.',
+      image: '',
+      caption: '',
+      tags: ['집합', '여집합', '합집합', '교집합']
+    },
+    {
+      id: 't14',
+      name: '명제의 역·이·대우',
+      en: 'Converse, Inverse, and Contrapositive',
+      level: '고등',
+      category: '집합·명제·수열',
+      definition: '명제 $p \\to q$에 대하여 역은 $q \\to p$, 이는 $\\sim p \\to \\sim q$, 대우는 $\\sim q \\to \\sim p$이다. 원래 명제와 그 대우의 참·거짓은 항상 일치한다.',
+      formula: '$$(p \\to q) \\iff (\\sim q \\to \\sim p)$$',
+      example: '"$n^2$이 짝수이면 $n$도 짝수이다"를 증명할 때 대우인 "$n$이 홀수이면 $n^2$도 홀수이다"를 이용한다.',
+      image: '',
+      caption: '',
+      tags: ['명제', '대우', '필요충분조건']
+    },
+    {
+      id: 't15',
+      name: '산술평균과 기하평균의 관계',
+      en: 'AM-GM Inequality',
+      level: '고등',
+      category: '대수·방정식',
+      definition: '$a > 0, b > 0$일 때, 산술평균 $\\frac{a+b}{2}$는 항상 기하평균 $\\sqrt{ab}$보다 크거나 같으며, 등호는 $a = b$일 때 성립한다.',
+      formula: '$$\\frac{a + b}{2} \\ge \\sqrt{ab} \\quad (a > 0,\\; b > 0)$$',
+      example: '$x > 0$일 때 $x + \\frac{4}{x} \\ge 2\\sqrt{x \\cdot \\frac{4}{x}} = 4$ (등호는 $x=2$일 때 성립).',
+      image: '',
+      caption: '',
+      tags: ['절대부등식', '산술기하', '최솟값']
+    },
+    {
+      id: 't16',
+      name: '순열과 조합',
+      en: 'Permutation and Combination',
+      level: '고등',
+      category: '확률과 통계',
+      definition: '서로 다른 $n$개에서 $r$개를 택하여 일렬로 나열하는 경우의 수를 순열($_nP_r$), 순서를 생각하지 않고 택하는 경우의 수를 조합($_nC_r$)이라 한다.',
+      formula: '$$_nP_r = \\frac{n!}{(n-r)!}, \\qquad _nC_r = \\frac{_nP_r}{r!} = \\frac{n!}{r!(n-r)!}$$',
+      example: '$_5P_2 = 5 \\times 4 = 20$, $_5C_2 = \\frac{5 \\times 4}{2 \\times 1} = 10$ 이다.',
+      image: '',
+      caption: '',
+      tags: ['경우의 수', '순열', '조합', '팩토리얼']
+    },
+    {
+      id: 't17',
+      name: '지수와 로그의 성질',
+      en: 'Properties of Exponents and Logarithms',
+      level: '고등',
+      category: '수와 연산',
+      definition: '$a > 0, a \\neq 1, N > 0$일 때 $a^x = N$을 만족시키는 실수 $x$를 $a$를 밑으로 하는 $N$의 로그라 하고 $x = \\log_a N$으로 나타낸다.',
+      formula: '$$\\log_a(xy) = \\log_a x + \\log_a y, \\qquad \\log_a b = \\frac{\\log_c b}{\\log_c a}$$',
+      example: '$2^3 = 8 \\iff \\log_2 8 = 3$ 이며, 상용로그는 밑이 $10$인 로그 $\\log_{10} N$이다.',
+      image: '',
+      caption: '',
+      tags: ['지수', '로그', '밑변환공식']
+    },
+    {
+      id: 't18',
+      name: '삼각함수와 단위원',
+      en: 'Trigonometric Functions & Unit Circle',
+      level: '고등',
+      category: '함수·해석',
+      definition: '좌표평면의 원점을 중심으로 하고 반지름의 길이가 $1$인 단위원 위의 동경이 나타내는 각을 $\\theta$라 할 때, 교점 $P(x, y)$에 대하여 $\\cos\\theta = x$, $\\sin\\theta = y$, $\\tan\\theta = \\frac{y}{x}$로 정의한다.',
+      formula: '$$\\sin^2\\theta + \\cos^2\\theta = 1, \\qquad \\tan\\theta = \\frac{\\sin\\theta}{\\cos\\theta}$$',
+      example: '호도법에서 $180^\\circ = \\pi\\text{ rad}$ 이며, $\\sin(\\pi - \\theta) = \\sin\\theta$ 이다.',
+      image: SVG_UNIT_CIRCLE,
+      caption: '단위원 위의 점 P(cosθ, sinθ)로 정의되는 삼각함수',
+      tags: ['삼각함수', '단위원', '호도법']
+    },
+    {
+      id: 't19',
+      name: '사인법칙과 코사인법칙',
+      en: 'Law of Sines and Law of Cosines',
+      level: '고등',
+      category: '기하·도형',
+      definition: '$\\triangle ABC$의 외접원의 반지름의 길이를 $R$이라 할 때 각 변과 대각의 사인값의 비는 $2R$로 일정하며(사인법칙), 세 변과 한 각 사이에는 코사인법칙이 성립한다.',
+      formula: '$$\\frac{a}{\\sin A} = \\frac{b}{\\sin B} = \\frac{c}{\\sin C} = 2R, \\qquad a^2 = b^2 + c^2 - 2bc\\cos A$$',
+      example: '$A = 90^\\circ$이면 $\\cos 90^\\circ = 0$이므로 코사인법칙은 피타고라스의 정리 $a^2 = b^2 + c^2$이 된다.',
+      image: '',
+      caption: '',
+      tags: ['사인법칙', '코사인법칙', '외접원']
+    },
+    {
+      id: 't20',
+      name: '등차수열과 등비수열의 합',
+      en: 'Arithmetic & Geometric Series',
+      level: '고등',
+      category: '집합·명제·수열',
+      definition: '첫째항이 $a$, 공차가 $d$인 등차수열의 제$n$항까지의 합과, 첫째항이 $a$, 공비가 $r$ ($r \\neq 1$)인 등비수열의 제$n$항까지의 합 공식이다.',
+      formula: '$$S_n = \\frac{n\\{2a + (n-1)d\\}}{2} \\quad (\\text{등차}), \\qquad S_n = \\frac{a(1 - r^n)}{1 - r} \\quad (\\text{등비})$$',
+      example: '자연수 거듭제곱의 합: $\\sum_{k=1}^{n} k = \\frac{n(n+1)}{2}$, $\\sum_{k=1}^{n} k^2 = \\frac{n(n+1)(2n+1)}{6}$.',
+      image: '',
+      caption: '',
+      tags: ['수열', '등차수열', '등비수열', '시그마']
+    },
+    {
+      id: 't21',
+      name: '함수의 극한과 연속',
+      en: 'Limit and Continuity of a Function',
+      level: '고등',
+      category: '함수·해석',
+      definition: '함수 $f(x)$에서 $x$가 $a$에 한없이 가까워질 때 $f(x)$의 값이 일정한 값 $L$에 가까워지면 $\\lim_{x \\to a} f(x) = L$이라 한다. 극한값과 함숫값 $f(a)$가 같을 때 $x=a$에서 연속이라 한다.',
+      formula: '$$\\lim_{x \\to a^-} f(x) = \\lim_{x \\to a^+} f(x) = f(a)$$',
+      example: '다항함수는 모든 실수 구간 $(-\\infty, \\infty)$에서 연속이다.',
+      image: '',
+      caption: '',
+      tags: ['극한', '연속', '좌극한', '우극한']
+    },
+    {
+      id: 't22',
+      name: '미분계수와 접선의 기울기',
+      en: 'Derivative and Slope of Tangent',
+      level: '고등',
+      category: '함수·해석',
+      definition: '함수 $y = f(x)$의 $x = a$에서의 순간변화율을 미분계수 $f\'(a)$라 하며, 기하학적으로는 곡선 $y = f(x)$ 위의 점 $(a, f(a))$에서의 접선의 기울기를 의미한다.',
+      formula: '$$f\'(a) = \\lim_{h \\to 0} \\frac{f(a+h) - f(a)}{h} = \\lim_{x \\to a} \\frac{f(x) - f(a)}{x - a}$$',
+      example: '$f(x) = x^n$의 도함수는 $f\'(x) = nx^{n-1}$ 이다.',
+      image: SVG_DERIVATIVE,
+      caption: '곡선 y = f(x) 위의 점 (a, f(a))에서의 접선과 미분계수',
+      tags: ['미분', '도함수', '접선', '순간변화율']
+    },
+    {
+      id: 't23',
+      name: '정적분과 넓이',
+      en: 'Definite Integral and Area',
+      level: '고등',
+      category: '함수·해석',
+      definition: '닫힌구간 $[a, b]$에서 연속인 함수 $f(x)$의 한 부정적분을 $F(x)$라 할 때, 정적분 $\\int_{a}^{b} f(x)\\,dx$는 $F(b) - F(a)$로 계산되며 $f(x) \\ge 0$일 때 곡선과 $x$축 사이의 넓이와 같다.',
+      formula: '$$\\int_{a}^{b} f(x)\\,dx = \\Big[ F(x) \\Big]_{a}^{b} = F(b) - F(a)$$',
+      example: '$\\int_{0}^{2} 3x^2\\,dx = [x^3]_{0}^{2} = 8 - 0 = 8$ 이다.',
+      image: SVG_INTEGRAL,
+      caption: '구간 [a, b]에서 곡선 y = f(x)와 x축 사이의 넓이',
+      tags: ['정적분', '부정적분', '미적분학의 기본정리']
+    },
+    {
+      id: 't24',
+      name: '합성함수의 미분법 (연쇄법칙)',
+      en: 'Chain Rule',
+      level: '심화',
+      category: '함수·해석',
+      definition: '두 미분가능한 함수 $y = f(u)$, $u = g(x)$에 대하여 합성함수 $y = f(g(x))$의 도함수는 겉함수의 도함수와 속함수의 도함수의 곱으로 구한다.',
+      formula: '$$\\frac{dy}{dx} = \\frac{dy}{du} \\cdot \\frac{du}{dx} \\iff \\{f(g(x))\\}\' = f\'(g(x))g\'(x)$$',
+      example: '$y = (3x^2 + 1)^4$ 의 도함수는 $y\' = 4(3x^2 + 1)^3 \\cdot 6x = 24x(3x^2 + 1)^3$ 이다.',
+      image: '',
+      caption: '',
+      tags: ['연쇄법칙', '합성함수', '미적분']
+    },
+    {
+      id: 't25',
+      name: '부분적분법',
+      en: 'Integration by Parts',
+      level: '심화',
+      category: '함수·해석',
+      definition: '두 함수 $f(x), g(x)$가 미분가능할 때, 곱의 미분법 $\\{f(x)g(x)\\}\' = f\'(x)g(x) + f(x)g\'(x)$의 양변을 적분하여 얻는 적분 공식이다.',
+      formula: '$$\\int f(x)g\'(x)\\,dx = f(x)g(x) - \\int f\'(x)g(x)\\,dx$$',
+      example: '$\\int x e^x\\,dx = x e^x - \\int 1 \\cdot e^x\\,dx = (x - 1)e^x + C$.',
+      image: '',
+      caption: '',
+      tags: ['부분적분', '적분법', '미적분']
+    },
+    {
+      id: 't26',
+      name: '조건부확률과 베이즈 정리',
+      en: 'Conditional Probability & Bayes Theorem',
+      level: '심화',
+      category: '확률과 통계',
+      definition: '사건 $A$가 일어났다는 가정하에 사건 $B$가 일어날 확률을 조건부확률 $P(B|A)$라 한다.',
+      formula: '$$P(B|A) = \\frac{P(A \\cap B)}{P(A)} \\quad (P(A) > 0)$$',
+      example: '곱셈정리: $P(A \\cap B) = P(A)P(B|A) = P(B)P(A|B)$.',
+      image: '',
+      caption: '',
+      tags: ['조건부확률', '곱셈정리', '확률']
+    },
+    {
+      id: 't27',
+      name: '이항분포와 정규분포',
+      en: 'Binomial & Normal Distribution',
+      level: '심화',
+      category: '확률과 통계',
+      definition: '확률변수 $X$가 이항분포 $B(n, p)$를 따를 때 $n$이 충분히 크면 근사적으로 정규분포 $N(np, npq)$를 따르며, 표준화 변수 $Z = \\frac{X - m}{\\sigma}$는 표준정규분포 $N(0, 1)$을 따른다.',
+      formula: '$$E(X) = np, \\quad V(X) = npq \\quad (q = 1 - p), \\qquad Z = \\frac{X - m}{\\sigma}$$',
+      example: '정규분포 곡선은 직선 $x = m$에 대하여 대칭인 종 모양이며 전체 넓이는 $1$이다.',
+      image: '',
+      caption: '',
+      tags: ['이항분포', '정규분포', '표준화']
+    },
+    {
+      id: 't28',
+      name: '벡터의 내적',
+      en: 'Dot Product of Vectors',
+      level: '심화',
+      category: '기하·도형',
+      definition: '영벡터가 아닌 두 벡터 $\\vec{a}, \\vec{b}$가 이루는 각의 크기를 $\\theta$ ($0^\\circ \\le \\theta \\le 180^\\circ$)라 할 때, $|\\vec{a}||\\vec{b}|\\cos\\theta$를 두 벡터의 내적이라 한다.',
+      formula: '$$\\vec{a} \\cdot \\vec{b} = |\\vec{a}||\\vec{b}|\\cos\\theta = a_1 b_1 + a_2 b_2$$',
+      example: '두 영벡터가 아닌 벡터가 서로 수직($\\theta = 90^\\circ$)일 필요충분조건은 $\\vec{a} \\cdot \\vec{b} = 0$ 이다.',
+      image: '',
+      caption: '',
+      tags: ['벡터', '내적', '수직조건', '기하']
+    }
+  ];
+
+  // State
+  let terms = [];
+  let selectedId = null;
+  let searchQuery = '';
+  let activeIndex = 'ALL';
+  let activeLevel = 'ALL';
+  let activeCategory = 'ALL';
+  let lastFocusedTextarea = null;
+  let pendingImageBase64 = '';
+
+  // Chosung helper
+  const CHOSUNG = ['ㄱ','ㄲ','ㄴ','ㄷ','ㄸ','ㄹ','ㅁ','ㅂ','ㅃ','ㅅ','ㅆ','ㅇ','ㅈ','ㅉ','ㅊ','ㅋ','ㅌ','ㅍ','ㅎ'];
+  const CHOSUNG_MAP = { 'ㄲ':'ㄱ', 'ㄸ':'ㄷ', 'ㅃ':'ㅂ', 'ㅆ':'ㅅ', 'ㅉ':'ㅈ' };
+
+  function getGroupKey(str) {
+    if (!str) return '#';
+    const ch = str.trim().charAt(0);
+    const code = ch.charCodeAt(0);
+    if (code >= 0xAC00 && code <= 0xD7A3) {
+      const idx = Math.floor((code - 0xAC00) / 588);
+      const raw = CHOSUNG[idx] || '#';
+      return CHOSUNG_MAP[raw] || raw;
+    }
+    if (/[a-zA-Z]/.test(ch)) {
+      return ch.toUpperCase();
+    }
+    if (/[0-9]/.test(ch)) {
+      return '0-9';
+    }
+    return '#';
+  }
+
+  // KaTeX Safe Renderer
+  function escapeHtml(str) {
+    return String(str || '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+
+  function renderLatexInText(rawText) {
+    if (!rawText) return '';
+    const text = String(rawText);
+
+    if (typeof window.katex === 'undefined') {
+      return escapeHtml(text).replace(/\n/g, '<br>');
+    }
+
+    // Split by display math $$...$$ first
+    const blockParts = text.split(/(\$\$[\s\S]+?\$\$)/g);
+    return blockParts.map(part => {
+      if (part.startsWith('$$') && part.endsWith('$$') && part.length > 4) {
+        const tex = part.slice(2, -2).trim();
+        try {
+          return window.katex.renderToString(tex, { displayMode: true, throwOnError: false });
+        } catch (e) {
+          return `<code>${escapeHtml(part)}</code>`;
+        }
+      }
+      // Split by inline math $...$
+      const inlineParts = part.split(/(\$[^$\n]+?\$)/g);
+      return inlineParts.map(sub => {
+        if (sub.startsWith('$') && sub.endsWith('$') && sub.length > 2) {
+          const tex = sub.slice(1, -1).trim();
+          try {
+            return window.katex.renderToString(tex, { displayMode: false, throwOnError: false });
+          } catch (e) {
+            return `<code>${escapeHtml(sub)}</code>`;
+          }
+        }
+        return escapeHtml(sub).replace(/\n/g, '<br>');
+      }).join('');
+    }).join('');
+  }
+
+  function showToast(msg) {
+    const el = document.getElementById('toast');
+    el.textContent = msg;
+    el.classList.add('show');
+    clearTimeout(el._timer);
+    el._timer = setTimeout(() => el.classList.remove('show'), 2600);
+  }
+
+  // Storage
+  function loadTerms() {
+    try {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (saved) {
+        const parsed = JSON.parse(saved);
+        if (Array.isArray(parsed) && parsed.length > 0) {
+          terms = parsed;
+          return;
+        }
+      }
+    } catch (e) {}
+    terms = JSON.parse(JSON.stringify(DEFAULT_TERMS));
+    saveTerms();
+  }
+
+  function saveTerms() {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(terms));
+    } catch (e) {
+      showToast('저장 공간이 부족합니다. 이미지 크기를 줄여주세요.');
+    }
+  }
+
+  // Build Index Strip
+  function buildIndexStrip() {
+    const strip = document.getElementById('indexStrip');
+    const kor = ['ㄱ','ㄴ','ㄷ','ㄹ','ㅁ','ㅂ','ㅅ','ㅇ','ㅈ','ㅊ','ㅋ','ㅌ','ㅍ','ㅎ'];
+    const eng = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('');
+    let html = `<button class="index-btn ${activeIndex === 'ALL' ? 'active' : ''}" data-idx="ALL">전체</button>`;
+    kor.forEach(k => {
+      html += `<button class="index-btn ${activeIndex === k ? 'active' : ''}" data-idx="${k}">${k}</button>`;
+    });
+    html += `<span class="index-divider"></span>`;
+    eng.forEach(e => {
+      html += `<button class="index-btn ${activeIndex === e ? 'active' : ''}" data-idx="${e}">${e}</button>`;
+    });
+    strip.innerHTML = html;
+
+    strip.querySelectorAll('.index-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        activeIndex = btn.dataset.idx;
+        buildIndexStrip();
+        renderList();
+      });
+    });
+  }
+
+  // Filter & Sort
+  function getFilteredTerms() {
+    const q = searchQuery.trim().toLowerCase();
+    return terms
+      .filter(t => {
+        if (activeLevel !== 'ALL' && t.level !== activeLevel) return false;
+        if (activeCategory !== 'ALL' && t.category !== activeCategory) return false;
+        if (activeIndex !== 'ALL' && getGroupKey(t.name) !== activeIndex) return false;
+        if (q) {
+          const hay = [
+            t.name,
+            t.en,
+            t.category,
+            t.definition,
+            t.formula,
+            t.example,
+            (t.tags || []).join(' ')
+          ].join(' ').toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      })
+      .sort((a, b) => a.name.localeCompare(b.name, 'ko', { sensitivity: 'base' }));
+  }
+
+  // Render Left List
+  function renderList() {
+    const listEl = document.getElementById('termList');
+    const countBadge = document.getElementById('termCountBadge');
+    const filtered = getFilteredTerms();
+    countBadge.textContent = `${filtered.length}개`;
+
+    if (filtered.length === 0) {
+      listEl.innerHTML = `<div class="empty-state" style="padding:36px 12px;">조건에 맞는 용어가 없습니다.</div>`;
+      return;
+    }
+
+    if (!filtered.some(t => t.id === selectedId)) {
+      selectedId = filtered[0].id;
+    }
+
+    let html = '';
+    let currentGroup = '';
+    filtered.forEach(t => {
+      const grp = getGroupKey(t.name);
+      if (grp !== currentGroup) {
+        currentGroup = grp;
+        html += `<div class="group-header">${grp}</div>`;
+      }
+      const levelClass = t.level === '중등' ? 'badge-mid' : (t.level === '고등' ? 'badge-high' : 'badge-adv');
+      const selectedClass = t.id === selectedId ? 'selected' : '';
+      html += `
+        <div class="term-card ${selectedClass}" data-id="${t.id}">
+          <div class="term-card-top">
+            <div>
+              <div class="term-title">${escapeHtml(t.name)}</div>
+              ${t.en ? `<div class="term-en">${escapeHtml(t.en)}</div>` : ''}
+            </div>
+            <div class="term-badges">
+              <span class="badge ${levelClass}">${escapeHtml(t.level)}</span>
+            </div>
+          </div>
+          <div class="term-snippet">${renderLatexInText(t.definition)}</div>
+          <div class="card-quick-actions">
+            <button type="button" class="btn-secondary btn-sm quick-edit-btn" data-id="${t.id}" title="편집">✏️</button>
+            <button type="button" class="btn-danger btn-sm quick-del-btn" data-id="${t.id}" title="삭제">🗑️</button>
+          </div>
+        </div>
+      `;
+    });
+
+    listEl.innerHTML = html;
+
+    listEl.querySelectorAll('.term-card').forEach(card => {
+      card.addEventListener('click', (e) => {
+        if (e.target.closest('.quick-edit-btn') || e.target.closest('.quick-del-btn')) return;
+        selectedId = card.dataset.id;
+        renderList();
+        renderDetail();
+      });
+    });
+
+    listEl.querySelectorAll('.quick-edit-btn').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        openEditModal(btn.dataset.id);
+      });
+    });
+
+    listEl.querySelectorAll('.quick-del-btn').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        deleteTerm(btn.dataset.id);
+      });
+    });
+  }
+
+  // Render Right Detail
+  function renderDetail() {
+    const panel = document.getElementById('detailPanel');
+    const term = terms.find(t => t.id === selectedId);
+    if (!term) {
+      panel.innerHTML = `<div class="empty-state">왼쪽 목록에서 용어를 선택하거나 새 용어를 등록해 주세요.</div>`;
+      return;
+    }
+
+    const levelClass = term.level === '중등' ? 'badge-mid' : (term.level === '고등' ? 'badge-high' : 'badge-adv');
+
+    let figureHtml = '';
+    if (term.image) {
+      const isSvg = term.image.trim().startsWith('<svg');
+      figureHtml = `
+        <div class="detail-section">
+          <h3>📐 도형 및 그래프 그림</h3>
+          <div class="figure-box">
+            ${isSvg ? term.image : `<img src="${escapeHtml(term.image)}" alt="${escapeHtml(term.name)}" />`}
+            ${term.caption ? `<div class="figure-caption">${escapeHtml(term.caption)}</div>` : ''}
+          </div>
+        </div>
+      `;
+    }
+
+    let formulaHtml = '';
+    if (term.formula && term.formula.trim()) {
+      formulaHtml = `
+        <div class="detail-section">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <h3>∑ 핵심 공식</h3>
+            <button type="button" class="btn-secondary btn-sm" id="copyLatexBtn">📋 LaTeX 원문 복사</button>
+          </div>
+          <div class="formula-box">${renderLatexInText(term.formula)}</div>
+        </div>
+      `;
+    }
+
+    let exampleHtml = '';
+    if (term.example && term.example.trim()) {
+      exampleHtml = `
+        <div class="detail-section">
+          <h3>💡 예제 및 주요 성질</h3>
+          <div class="example-box">${renderLatexInText(term.example)}</div>
+        </div>
+      `;
+    }
+
+    const tags = (term.tags || []).filter(Boolean);
+    const tagsHtml = tags.length > 0 ? `
+      <div class="tag-list">
+        ${tags.map(tag => `<span class="tag-chip" data-tag="${escapeHtml(tag)}">#${escapeHtml(tag)}</span>`).join('')}
+      </div>
+    ` : '';
+
+    panel.innerHTML = `
+      <div class="detail-header">
+        <div class="detail-title-group">
+          <div style="display:flex;gap:6px;align-items:center;">
+            <span class="badge ${levelClass}">${escapeHtml(term.level)} 수학</span>
+            <span class="badge badge-cat">${escapeHtml(term.category)}</span>
+          </div>
+          <h2>${escapeHtml(term.name)}</h2>
+          ${term.en ? `<div class="detail-en">${escapeHtml(term.en)}</div>` : ''}
+        </div>
+        <div class="detail-actions">
+          <button type="button" class="btn-secondary" id="detailEditBtn">✏️ 편집하기</button>
+          <button type="button" class="btn-danger" id="detailDeleteBtn">🗑️ 삭제</button>
+        </div>
+      </div>
+
+      <div class="detail-section">
+        <h3>📖 정의 및 개념</h3>
+        <div class="definition-box">${renderLatexInText(term.definition)}</div>
+      </div>
+
+      ${formulaHtml}
+      ${figureHtml}
+      ${exampleHtml}
+      ${tagsHtml}
+    `;
+
+    document.getElementById('detailEditBtn').addEventListener('click', () => openEditModal(term.id));
+    document.getElementById('detailDeleteBtn').addEventListener('click', () => deleteTerm(term.id));
+
+    const copyBtn = document.getElementById('copyLatexBtn');
+    if (copyBtn) {
+      copyBtn.addEventListener('click', () => {
+        navigator.clipboard?.writeText(term.formula).then(() => {
+          showToast('LaTeX 수식 원문이 클립보드에 복사되었습니다.');
+        }).catch(() => {
+          showToast('복사에 실패했습니다.');
+        });
+      });
+    }
+
+    panel.querySelectorAll('.tag-chip').forEach(chip => {
+      chip.addEventListener('click', () => {
+        const sInput = document.getElementById('searchInput');
+        sInput.value = chip.dataset.tag;
+        searchQuery = chip.dataset.tag;
+        document.getElementById('clearSearchBtn').style.display = 'block';
+        renderList();
+        renderDetail();
+      });
+    });
+  }
+
+  // Modal & Live Preview
+  function updateLivePreview() {
+    const name = document.getElementById('termName').value || '용어 제목 미리보기';
+    const en = document.getElementById('termEn').value;
+    const def = document.getElementById('termDefinition').value || '정의를 입력하면 수식이 실시간으로 렌더링됩니다.';
+    const formula = document.getElementById('termFormula').value;
+    const example = document.getElementById('termExample').value;
+    const imgUrl = document.getElementById('termImageUrl').value.trim();
+    const imgSrc = pendingImageBase64 || imgUrl;
+    const caption = document.getElementById('termImageCaption').value;
+
+    let imgPreview = '';
+    if (imgSrc) {
+      const isSvg = imgSrc.startsWith('<svg');
+      imgPreview = `
+        <div style="margin-top:10px;text-align:center;border:1px solid var(--border);padding:8px;border-radius:6px;">
+          ${isSvg ? imgSrc : `<img src="${escapeHtml(imgSrc)}" style="max-width:100%;max-height:150px;" />`}
+          ${caption ? `<div style="font-size:0.78rem;color:var(--text-muted);margin-top:4px;">${escapeHtml(caption)}</div>` : ''}
+        </div>
+      `;
+    }
+
+    document.getElementById('livePreview').innerHTML = `
+      <div style="font-weight:700;font-size:1.08rem;">${escapeHtml(name)}</div>
+      ${en ? `<div style="font-size:0.8rem;color:var(--text-muted);font-style:italic;">${escapeHtml(en)}</div>` : ''}
+      <hr style="border:none;border-top:1px solid var(--border);margin:8px 0;">
+      <div>${renderLatexInText(def)}</div>
+      ${formula ? `<div style="margin-top:10px;padding:10px;background:var(--primary-soft);border-radius:6px;">${renderLatexInText(formula)}</div>` : ''}
+      ${imgPreview}
+      ${example ? `<div style="margin-top:10px;padding:8px;background:var(--surface-alt);border-radius:6px;font-size:0.86rem;"><strong>예제:</strong> ${renderLatexInText(example)}</div>` : ''}
+    `;
+  }
+
+  function openNewModal() {
+    document.getElementById('modalTitle').textContent = '새 수학 용어 등록';
+    document.getElementById('editTermId').value = '';
+    document.getElementById('termName').value = '';
+    document.getElementById('termEn').value = '';
+    document.getElementById('termLevel').value = '고등';
+    document.getElementById('termCategory').value = '대수·방정식';
+    document.getElementById('termDefinition').value = '';
+    document.getElementById('termFormula').value = '';
+    document.getElementById('termExample').value = '';
+    document.getElementById('termImageUrl').value = '';
+    document.getElementById('termImageCaption').value = '';
+    document.getElementById('termTags').value = '';
+    document.getElementById('imageFileInput').value = '';
+    pendingImageBase64 = '';
+    lastFocusedTextarea = document.getElementById('termDefinition');
+    updateLivePreview();
+    document.getElementById('termModal').classList.add('open');
+  }
+
+  function openEditModal(id) {
+    const term = terms.find(t => t.id === id);
+    if (!term) return;
+    document.getElementById('modalTitle').textContent = `용어 편집: ${term.name}`;
+    document.getElementById('editTermId').value = term.id;
+    document.getElementById('termName').value = term.name || '';
+    document.getElementById('termEn').value = term.en || '';
+    document.getElementById('termLevel').value = term.level || '고등';
+    document.getElementById('termCategory').value = term.category || '대수·방정식';
+    document.getElementById('termDefinition').value = term.definition || '';
+    document.getElementById('termFormula').value = term.formula || '';
+    document.getElementById('termExample').value = term.example || '';
+    document.getElementById('imageFileInput').value = '';
+
+    if (term.image && (term.image.startsWith('data:') || term.image.trim().startsWith('<svg'))) {
+      pendingImageBase64 = term.image;
+      document.getElementById('termImageUrl').value = '';
+    } else {
+      pendingImageBase64 = '';
+      document.getElementById('termImageUrl').value = term.image || '';
+    }
+    document.getElementById('termImageCaption').value = term.caption || '';
+    document.getElementById('termTags').value = (term.tags || []).join(', ');
+    lastFocusedTextarea = document.getElementById('termDefinition');
+    updateLivePreview();
+    document.getElementById('termModal').classList.add('open');
+  }
+
+  function closeModal() {
+    document.getElementById('termModal').classList.remove('open');
+  }
+
+  function saveTermFromModal() {
+    const id = document.getElementById('editTermId').value;
+    const name = document.getElementById('termName').value.trim();
+    const definition = document.getElementById('termDefinition').value.trim();
+
+    if (!name || !definition) {
+      alert('용어명과 정의는 필수 입력 항목입니다.');
+      return;
+    }
+
+    const imgUrl = document.getElementById('termImageUrl').value.trim();
+    const finalImage = pendingImageBase64 || imgUrl;
+
+    const payload = {
+      id: id || ('custom_' + Date.now()),
+      name,
+      en: document.getElementById('termEn').value.trim(),
+      level: document.getElementById('termLevel').value,
+      category: document.getElementById('termCategory').value,
+      definition,
+      formula: document.getElementById('termFormula').value.trim(),
+      example: document.getElementById('termExample').value.trim(),
+      image: finalImage,
+      caption: document.getElementById('termImageCaption').value.trim(),
+      tags: document.getElementById('termTags').value.split(',').map(s => s.trim()).filter(Boolean)
+    };
+
+    if (id) {
+      const idx = terms.findIndex(t => t.id === id);
+      if (idx !== -1) terms[idx] = payload;
+      showToast('용어가 수정되었습니다.');
+    } else {
+      terms.push(payload);
+      showToast('새 용어가 사전에 등록되었습니다.');
+    }
+
+    selectedId = payload.id;
+    saveTerms();
+    closeModal();
+    renderList();
+    renderDetail();
+  }
+
+  function deleteTerm(id) {
+    const term = terms.find(t => t.id === id);
+    if (!term) return;
+    if (!confirm(`'${term.name}' 용어를 삭제하시겠습니까?`)) return;
+    terms = terms.filter(t => t.id !== id);
+    if (selectedId === id) {
+      selectedId = terms.length > 0 ? terms[0].id : null;
+    }
+    saveTerms();
+    renderList();
+    renderDetail();
+    showToast('용어가 삭제되었습니다.');
+  }
+
+  // Image Resize & Upload
+  function handleImageUpload(file) {
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = function(ev) {
+      const img = new Image();
+      img.onload = function() {
+        const maxW = 800;
+        let w = img.width;
+        let h = img.height;
+        if (w > maxW) {
+          h = Math.round((h * maxW) / w);
+          w = maxW;
+        }
+        const canvas = document.createElement('canvas');
+        canvas.width = w;
+        canvas.height = h;
+        const ctx = canvas.getContext('2d');
+        ctx.drawImage(img, 0, 0, w, h);
+        pendingImageBase64 = canvas.toDataURL('image/png', 0.88);
+        document.getElementById('termImageUrl').value = '';
+        updateLivePreview();
+        showToast('이미지가 첨부되었습니다.');
+      };
+      img.src = ev.target.result;
+    };
+    reader.readAsDataURL(file);
+  }
+
+  // Event Bindings
+  function initEvents() {
+    const searchInput = document.getElementById('searchInput');
+    const clearSearchBtn = document.getElementById('clearSearchBtn');
+
+    searchInput.addEventListener('input', () => {
+      searchQuery = searchInput.value;
+      clearSearchBtn.style.display = searchQuery ? 'block' : 'none';
+      renderList();
+      renderDetail();
+    });
+
+    clearSearchBtn.addEventListener('click', () => {
+      searchInput.value = '';
+      searchQuery = '';
+      clearSearchBtn.style.display = 'none';
+      renderList();
+      renderDetail();
+    });
+
+    document.querySelectorAll('.level-tab').forEach(tab => {
+      tab.addEventListener('click', () => {
+        document.querySelectorAll('.level-tab').forEach(t => t.classList.remove('active'));
+        tab.classList.add('active');
+        activeLevel = tab.dataset.level;
+        renderList();
+        renderDetail();
+      });
+    });
+
+    document.getElementById('categoryFilter').addEventListener('change', (e) => {
+      activeCategory = e.target.value;
+      renderList();
+      renderDetail();
+    });
+
+    document.getElementById('openNewModalBtn').addEventListener('click', openNewModal);
+    document.getElementById('closeModalBtn').addEventListener('click', closeModal);
+    document.getElementById('cancelModalBtn').addEventListener('click', closeModal);
+    document.getElementById('saveTermBtn').addEventListener('click', saveTermFromModal);
+
+    ['termName', 'termEn', 'termDefinition', 'termFormula', 'termExample', 'termImageUrl', 'termImageCaption'].forEach(id => {
+      const el = document.getElementById(id);
+      el.addEventListener('input', updateLivePreview);
+      if (el.tagName === 'TEXTAREA') {
+        el.addEventListener('focus', () => { lastFocusedTextarea = el; });
+      }
+    });
+
+    document.querySelectorAll('.latex-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const target = lastFocusedTextarea || document.getElementById('termDefinition');
+        const snippet = btn.dataset.snippet;
+        const start = target.selectionStart || 0;
+        const end = target.selectionEnd || 0;
+        const val = target.value;
+        target.value = val.slice(0, start) + snippet + val.slice(end);
+        target.focus();
+        target.selectionStart = target.selectionEnd = start + snippet.length;
+        updateLivePreview();
+      });
+    });
+
+    document.getElementById('imageFileInput').addEventListener('change', (e) => {
+      handleImageUpload(e.target.files[0]);
+    });
+
+    document.getElementById('clearImageBtn').addEventListener('click', () => {
+      pendingImageBase64 = '';
+      document.getElementById('termImageUrl').value = '';
+      document.getElementById('imageFileInput').value = '';
+      updateLivePreview();
+    });
+
+    // Data Dropdown
+    const dataMenuBtn = document.getElementById('dataMenuBtn');
+    const dataDropdown = document.getElementById('dataDropdown');
+    dataMenuBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      dataDropdown.classList.toggle('open');
+    });
+    document.addEventListener('click', () => dataDropdown.classList.remove('open'));
+
+    document.getElementById('exportJsonBtn').addEventListener('click', () => {
+      const blob = new Blob([JSON.stringify(terms, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `math_dictionary_${new Date().toISOString().slice(0,10)}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('JSON 백업 파일이 다운로드되었습니다.');
+    });
+
+    document.getElementById('importJsonBtn').addEventListener('click', () => {
+      document.getElementById('jsonFileInput').click();
+    });
+
+    document.getElementById('jsonFileInput').addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(ev) {
+        try {
+          const imported = JSON.parse(ev.target.result);
+          if (!Array.isArray(imported)) throw new Error();
+          const merge = confirm('기존 용어 목록에 병합(확인)할까요, 아니면 전체 덮어쓰기(취소)할까요?');
+          if (merge) {
+            const map = new Map(terms.map(t => [t.id, t]));
+            imported.forEach(item => map.set(item.id || ('imp_' + Math.random()), item));
+            terms = Array.from(map.values());
+          } else {
+            terms = imported;
+          }
+          saveTerms();
+          renderList();
+          renderDetail();
+          showToast(`${imported.length}개의 용어를 불러왔습니다.`);
+        } catch (err) {
+          alert('올바른 JSON 수학 사전 파일이 아닙니다.');
+        }
+      };
+      reader.readAsText(file);
+      e.target.value = '';
+    });
+
+    document.getElementById('resetDefaultBtn').addEventListener('click', () => {
+      if (!confirm('모든 수정 내역을 지우고 기본 중·고등 수학 용어(28종)로 초기화할까요?')) return;
+      terms = JSON.parse(JSON.stringify(DEFAULT_TERMS));
+      selectedId = terms[0].id;
+      saveTerms();
+      renderList();
+      renderDetail();
+      showToast('기본 중·고등 수학 용어로 초기화되었습니다.');
+    });
+  }
+
+  // Boot & ensure KaTeX re-renders once loaded
+  loadTerms();
+  buildIndexStrip();
+  initEvents();
+  renderList();
+  renderDetail();
+
+  let katexCheckCount = 0;
+  const katexPoller = setInterval(() => {
+    katexCheckCount++;
+    if (typeof window.katex !== 'undefined') {
+      clearInterval(katexPoller);
+      renderList();
+      renderDetail();
+    } else if (katexCheckCount > 30) {
+      clearInterval(katexPoller);
+    }
+  }, 150);
+})();
+</script>
+</body>
+</html>
